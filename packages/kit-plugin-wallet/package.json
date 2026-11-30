@@ -84,7 +84,7 @@
     "devDependencies": {
         "@solana/react": "^8.6.0",
         "@testing-library/react": "^16.3.3",
-        "@types/react": "^19.3.0",
+        "@types/react": "^19.3.3",
         "@wallet-standard/errors": "^0.1.2",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"
