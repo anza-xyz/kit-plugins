@@ -428,8 +428,8 @@ React Native is treated the same way as the server: wallet-standard browser disc
 
 ```ts
 const client = createClient()
-    .use(solanaRpc({ rpcUrl: 'https://api.mainnet-beta.solana.com' }))
-    .use(walletSigner({ chain: 'solana:mainnet' }));
+    .use(walletSigner({ chain: 'solana:mainnet' }))
+    .use(solanaRpc({ rpcUrl: 'https://api.mainnet-beta.solana.com' }));
 
 // Server: status === 'pending', client.payer throws
 // Browser: auto-connects, client.payer becomes the wallet signer
