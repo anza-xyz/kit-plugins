@@ -19,7 +19,7 @@
         "oxfmt": "^0.82.0",
         "oxlint": "^1.97.0",
         "oxlint-tsgolint": "^7.0.2009",
-        "rimraf": "6.1.4",
+        "rimraf": "6.1.5",
         "tsup": "^9.0.0",
         "turbo": "^2.11.14",
         "typescript": "^7.0.2",
