@@ -207,11 +207,12 @@ function resolveFeatureImpl(feature: IdentifierString, rawWallet?: object): unkn
         return { disconnect: disconnectMock, version: '1.0.0' };
     }
     if (feature === 'standard:events') {
+        if (!rawWallet) throw new Error('standard:events must be resolved from a wallet handle');
         return {
             on: (_event: string, handler: (properties: Record<string, unknown>) => void) => {
-                if (rawWallet) walletEventHandlers.set(rawWallet, handler);
+                walletEventHandlers.set(rawWallet, handler);
                 return () => {
-                    if (rawWallet) walletEventHandlers.delete(rawWallet);
+                    walletEventHandlers.delete(rawWallet);
                     eventListenerCleanup();
                 };
             },
@@ -258,7 +259,9 @@ vi.mock('@wallet-standard/ui-features', () => ({
         if (!wallet.features.includes(feature)) {
             throw new Error(`Wallet "${wallet.name}" does not support ${feature}`);
         }
-        return resolveFeatureImpl(feature, handleToRaw.get(wallet));
+        const raw = handleToRaw.get(wallet);
+        if (!raw) throw new Error(`No raw wallet registered for "${wallet.name}"`);
+        return resolveFeatureImpl(feature, raw);
     },
 }));
 

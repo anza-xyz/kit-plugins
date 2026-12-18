@@ -2,4 +2,4 @@
 '@solana/kit-plugin-wallet': patch
 ---
 
-Subscribe to `standard:events` changes for every registered wallet, even when several wallets share a name. Subscriptions were keyed by wallet name, so only the first wallet with a given name was subscribed, and account switches or revocations in a later wallet with the same name never reached the store.
+Identify wallets by their underlying `Wallet` rather than their name, since wallet names aren't unique. When several registered wallets shared a name, the store could miss account switches and revocations from the connected wallet, stay connected after it unregistered, complete a connect to a wallet that unregistered during its prompt, or disconnect the connected wallet when asked to disconnect another wallet with the same name.

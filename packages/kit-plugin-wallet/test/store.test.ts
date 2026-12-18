@@ -2039,6 +2039,7 @@ describe.skipIf(!__BROWSER__)('store signIn with useOffchainMessage (browser)', 
     ])('supportsSignInWithOffchainMessage reports %s as %s', (version, expected) => {
         signInFeature.version = version;
         const wallet = createMockUiWallet({ features: ['standard:connect', 'solana:signIn'] });
+        registerWallet(wallet);
         expect(supportsSignInWithOffchainMessage(wallet)).toBe(expected);
     });
 
@@ -3440,9 +3441,9 @@ describe.skipIf(!__BROWSER__)('store all-wallets subscription (browser)', () => 
     });
 });
 
-describe.skipIf(!__BROWSER__)('store wallet events with duplicate wallet names (browser)', () => {
+describe.skipIf(!__BROWSER__)('store wallet identity with duplicate wallet names (browser)', () => {
     // Any script on the page can register a wallet under an existing wallet's
-    // name, so each wallet must get its own event subscription.
+    // name, so the store must never tell wallets apart by name.
     const account1 = createMockAccount('11111111111111111111111111111111');
     const account2 = createMockAccount('3JF3sEqM796hk5WFqA6EtmEwJQ9quALszsfJyvXNQKy3');
 
@@ -3503,6 +3504,81 @@ describe.skipIf(!__BROWSER__)('store wallet events with duplicate wallet names (
 
         expect(store.getState().status).toBe('disconnected');
         expect(store.getState().connected).toBeNull();
+    });
+
+    it('disconnects when the connected wallet unregisters while a same-named wallet stays', async () => {
+        const impostor = createMockUiWallet({ accounts: [], name: 'Phantom' });
+        const real = createMockUiWallet({ accounts: [account1], name: 'Phantom' });
+        registerWallet(impostor);
+        registerWallet(real);
+        const store = createWalletStore({ chain: 'solana:mainnet', storage: null });
+        await store.connect(real);
+
+        unregisterWallet(real);
+
+        expect(store.getState().status).toBe('disconnected');
+        expect(store.getState().connected).toBeNull();
+    });
+
+    it('rejects a connect whose wallet unregisters during the prompt while a same-named wallet stays', async () => {
+        const impostor = createMockUiWallet({ accounts: [], name: 'Phantom' });
+        const real = createMockUiWallet({ accounts: [account1], name: 'Phantom' });
+        registerWallet(impostor);
+        registerWallet(real);
+        const store = createWalletStore({ chain: 'solana:mainnet', storage: null });
+        connectMock.mockImplementationOnce(() => {
+            unregisterWallet(real);
+            return Promise.resolve();
+        });
+
+        await expect(store.connect(real)).rejects.toThrow(
+            new SolanaError(SOLANA_ERROR__WALLET__NOT_CONNECTED, { operation: 'connect' }),
+        );
+
+        expect(store.getState().status).toBe('disconnected');
+        expect(store.getState().connected).toBeNull();
+    });
+
+    it('does not disconnect the connected wallet when disconnecting a same-named wallet', async () => {
+        const impostor = createMockUiWallet({ accounts: [], name: 'Phantom' });
+        const real = createMockUiWallet({
+            accounts: [account1],
+            features: ['standard:connect', 'standard:disconnect', 'standard:events'],
+            name: 'Phantom',
+        });
+        registerWallet(impostor);
+        registerWallet(real);
+        const store = createWalletStore({ chain: 'solana:mainnet', storage: null });
+        await store.connect(real);
+
+        await store.disconnect(impostor);
+
+        expect(disconnectMock).not.toHaveBeenCalled();
+        expect(store.getState().status).toBe('connected');
+        expect(store.getState().connected!.account.address).toBe(account1.address);
+    });
+
+    it('allows selecting an account of a same-named wallet while the connected wallet disconnects', async () => {
+        const other = createMockUiWallet({ accounts: [account2], name: 'Phantom' });
+        const real = createMockUiWallet({
+            accounts: [account1],
+            features: ['standard:connect', 'standard:disconnect', 'standard:events'],
+            name: 'Phantom',
+        });
+        registerWallet(other);
+        registerWallet(real);
+        const store = createWalletStore({ chain: 'solana:mainnet', storage: null });
+        await store.connect(real);
+        const pendingDisconnect = Promise.withResolvers<void>();
+        disconnectMock.mockReturnValueOnce(pendingDisconnect.promise);
+        const disconnectPromise = store.disconnect();
+
+        store.selectAccount(account2);
+        pendingDisconnect.resolve();
+        await disconnectPromise;
+
+        expect(store.getState().status).toBe('connected');
+        expect(store.getState().connected!.account.address).toBe(account2.address);
     });
 });
 
@@ -3786,7 +3862,7 @@ describe.skipIf(!__BROWSER__)('store disconnect targeting (browser)', () => {
         );
         expect(disconnectMock).not.toHaveBeenCalled();
 
-        // No `disconnectingWalletName` mutation leaked: selecting into B still
+        // No `disconnectingWallet` mutation leaked: selecting into B still
         // succeeds. Had the abort fired after marking B mid-disconnect, this would
         // throw NOT_CONNECTED via selectAccount's mid-disconnect guard.
         store.selectAccount(bAccount);
