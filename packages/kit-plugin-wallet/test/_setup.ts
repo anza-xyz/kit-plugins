@@ -99,23 +99,29 @@ vi.mock('@wallet-standard/app', () => ({
 
 // Map raw wallets to UiWallets. refreshUiWallet round-trips through this:
 // getWalletForHandle returns the raw wallet, getOrCreateUiWallet maps it
-// back to the latest UiWallet. Calling registerWallet with the same name
-// updates the mapping, so refreshUiWallet returns the updated wallet.
+// back to the latest UiWallet. Calling updateRegisteredWallet with the same
+// name updates the mapping, so refreshUiWallet returns the updated wallet.
 const rawToUi = new Map<object, UiWallet>();
+// The most recently registered raw wallet for each name. Only the name-based
+// test helpers use it: wallet names aren't unique, so the store must not.
 const nameToRaw = new Map<string, object>();
-// Maps each account handle (by object identity) to its owning raw wallet, so
-// the `getWalletForHandle` mock resolves account handles the way the real
-// registry's WeakMap does. Populated by registerWallet / updateRegisteredWallet.
-const accountToRaw = new WeakMap<object, object>();
+// Maps each wallet and account handle (by object identity) to its owning raw
+// wallet, so the `getWalletForHandle` mock resolves handles the way the real
+// registry's WeakMap does. Populated by registerWallet / updateRegisteredWallet
+// and by the store's `registerWalletHandle` calls.
+const handleToRaw = new WeakMap<object, object>();
+
+function recordHandles(uiWallet: UiWallet, raw: object): void {
+    handleToRaw.set(uiWallet, raw);
+    for (const account of uiWallet.accounts) {
+        handleToRaw.set(account as unknown as object, raw);
+    }
+}
 
 vi.mock('@wallet-standard/ui-registry', () => {
     function getWalletForHandle(handle: UiWallet | UiWalletAccount) {
-        // Account handle? Resolve by object identity, like the real WeakMap registry.
-        const rawFromAccount = accountToRaw.get(handle as unknown as object);
-        if (rawFromAccount) return rawFromAccount;
-        // Otherwise it's a wallet handle — resolve the latest raw wallet by name.
-        const raw = nameToRaw.get((handle as UiWallet).name);
-        if (!raw) throw new Error(`No raw wallet registered for "${(handle as UiWallet).name}"`);
+        const raw = handleToRaw.get(handle);
+        if (!raw) throw new Error('No raw wallet registered for this handle');
         return raw;
     }
     return {
@@ -133,10 +139,9 @@ vi.mock('@wallet-standard/ui-registry', () => {
             return walletAccount;
         },
         getWalletForHandle,
-        // Registers the store's hardened copies against their raw wallet. Only
-        // account handles need recording: wallet handles resolve by name.
+        // Registers the store's hardened copies against their raw wallet.
         registerWalletHandle: (handle: UiWallet | UiWalletAccount, raw: object) => {
-            if (!('name' in handle)) accountToRaw.set(handle, raw);
+            handleToRaw.set(handle, raw);
         },
     };
 });
@@ -151,13 +156,23 @@ export let signOffchainMessageMock: ReturnType<typeof vi.fn> = vi
     .mockResolvedValue([{ signature: new Uint8Array(64), signedOffchainMessage: new Uint8Array([1]) }]);
 export let eventListenerCleanup: ReturnType<typeof vi.fn<() => void>> = vi.fn<() => void>();
 
-// Active `standard:events` change handlers, keyed by wallet name. The store
+// Active `standard:events` change handlers, keyed by raw wallet. The store
 // subscribes to *every* discovered wallet, so a single slot can't represent
 // them; tests fire a specific wallet's handler via `emitWalletChange` and check
-// whether a wallet is subscribed via `walletEventHandlers.has(name)`.
-export const walletEventHandlers = new Map<string, (props: Record<string, unknown>) => void>();
-export function emitWalletChange(name: string, props: Record<string, unknown>): void {
-    walletEventHandlers.get(name)?.(props);
+// whether a wallet is subscribed via `hasWalletEventHandler`. Both accept a
+// name (resolving the most recently registered wallet with that name) or a
+// registered UiWallet, to target one of several wallets sharing a name.
+export const walletEventHandlers = new Map<object, (props: Record<string, unknown>) => void>();
+function resolveRawWallet(wallet: UiWallet | string): object | undefined {
+    return typeof wallet === 'string' ? nameToRaw.get(wallet) : handleToRaw.get(wallet);
+}
+export function hasWalletEventHandler(wallet: UiWallet | string): boolean {
+    const raw = resolveRawWallet(wallet);
+    return raw !== undefined && walletEventHandlers.has(raw);
+}
+export function emitWalletChange(wallet: UiWallet | string, props: Record<string, unknown>): void {
+    const raw = resolveRawWallet(wallet);
+    if (raw) walletEventHandlers.get(raw)?.(props);
 }
 
 type IdentifierString = `${string}:${string}`;
@@ -184,7 +199,7 @@ export const signInFeature: { version: unknown } = { version: '1.0.0' };
 // `getWalletAccountFeature` throw past the account-level feature check.
 export const transactionFeatureFailure: { error: Error | null } = { error: null };
 
-function resolveFeatureImpl(feature: IdentifierString, walletName?: string): unknown {
+function resolveFeatureImpl(feature: IdentifierString, rawWallet?: object): unknown {
     if (feature === 'standard:connect') {
         return { connect: connectMock, version: '1.0.0' };
     }
@@ -194,9 +209,9 @@ function resolveFeatureImpl(feature: IdentifierString, walletName?: string): unk
     if (feature === 'standard:events') {
         return {
             on: (_event: string, handler: (properties: Record<string, unknown>) => void) => {
-                if (walletName) walletEventHandlers.set(walletName, handler);
+                if (rawWallet) walletEventHandlers.set(rawWallet, handler);
                 return () => {
-                    if (walletName) walletEventHandlers.delete(walletName);
+                    if (rawWallet) walletEventHandlers.delete(rawWallet);
                     eventListenerCleanup();
                 };
             },
@@ -243,7 +258,7 @@ vi.mock('@wallet-standard/ui-features', () => ({
         if (!wallet.features.includes(feature)) {
             throw new Error(`Wallet "${wallet.name}" does not support ${feature}`);
         }
-        return resolveFeatureImpl(feature, wallet.name);
+        return resolveFeatureImpl(feature, handleToRaw.get(wallet));
     },
 }));
 
@@ -266,20 +281,20 @@ export function registerWallet(uiWallet: UiWallet): void {
     const raw = createMockRawWallet(uiWallet);
     rawToUi.set(raw, uiWallet);
     nameToRaw.set(uiWallet.name, raw);
-    for (const account of uiWallet.accounts) {
-        accountToRaw.set(account as unknown as object, raw);
-    }
+    recordHandles(uiWallet, raw);
     registeredWallets.push(raw);
 }
 
-/** Update an already-registered wallet's UiWallet mapping (for event handler tests). */
-export function updateRegisteredWallet(uiWallet: UiWallet): void {
-    const raw = nameToRaw.get(uiWallet.name);
+/**
+ * Update an already-registered wallet's UiWallet mapping (for event handler tests).
+ * Targets the most recently registered wallet with the same name, unless
+ * `registered` names the original handle of one of several same-named wallets.
+ */
+export function updateRegisteredWallet(uiWallet: UiWallet, registered?: UiWallet): void {
+    const raw = registered ? handleToRaw.get(registered) : nameToRaw.get(uiWallet.name);
     if (raw) {
         rawToUi.set(raw, uiWallet);
-        for (const account of uiWallet.accounts) {
-            accountToRaw.set(account as unknown as object, raw);
-        }
+        recordHandles(uiWallet, raw);
     }
 }
 
@@ -291,7 +306,7 @@ export function lateRegisterWallet(uiWallet: UiWallet): void {
 
 /** Simulate a wallet being unregistered (removed from registry). */
 export function unregisterWallet(uiWallet: UiWallet): void {
-    const raw = nameToRaw.get(uiWallet.name);
+    const raw = handleToRaw.get(uiWallet) ?? nameToRaw.get(uiWallet.name);
     if (raw) {
         const idx = registeredWallets.indexOf(raw as (typeof registeredWallets)[number]);
         if (idx >= 0) registeredWallets.splice(idx, 1);

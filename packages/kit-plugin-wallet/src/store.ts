@@ -166,10 +166,11 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
     const listeners = new Set<() => void>();
     const signerListeners = new Set<() => void>();
     // One `standard:events change` subscription per discovered wallet, keyed by
-    // name (the stable identity; the UiWallet handle regenerates on changes). The
-    // underlying subscription attaches to the raw wallet's events, so it survives
-    // handle regeneration — no need to resubscribe when a wallet's accounts change.
-    const walletEventSubscriptions = new Map<string, () => void>();
+    // the underlying `Wallet` (the stable identity; the UiWallet handle
+    // regenerates on changes, and names aren't unique). The subscription attaches
+    // to the raw wallet's events, so it survives handle regeneration — no need to
+    // resubscribe when a wallet's accounts change.
+    const walletEventSubscriptions = new Map<Wallet, () => void>();
     let reconnectCleanup: (() => void) | null = null;
     let userHasSelected = false;
     let connectGeneration = 0;
@@ -392,16 +393,16 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
     // out of the list (and thus in or out of this map) when their eligibility
     // changes.
     function syncWalletEventSubscriptions(wallets: readonly UiWallet[]): void {
-        const names = new Set(wallets.map(w => w.name));
-        for (const [name, cleanup] of walletEventSubscriptions) {
-            if (!names.has(name)) {
+        const current = new Map(wallets.map(w => [getWalletForHandle(w), w]));
+        for (const [wallet, cleanup] of walletEventSubscriptions) {
+            if (!current.has(wallet)) {
                 cleanup();
-                walletEventSubscriptions.delete(name);
+                walletEventSubscriptions.delete(wallet);
             }
         }
-        for (const w of wallets) {
-            if (!walletEventSubscriptions.has(w.name)) {
-                walletEventSubscriptions.set(w.name, subscribeToWalletEvents(w));
+        for (const [wallet, uiWallet] of current) {
+            if (!walletEventSubscriptions.has(wallet)) {
+                walletEventSubscriptions.set(wallet, subscribeToWalletEvents(uiWallet));
             }
         }
     }
@@ -504,7 +505,7 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
             uiWallet,
             StandardEvents,
         ) as StandardEventsFeature[typeof StandardEvents];
-        const walletName = uiWallet.name;
+        const wallet = getWalletForHandle(uiWallet);
 
         // The handler intentionally ignores the changed-property flags
         // (`accounts`, `chains`, `features`) the wallet passes and instead
@@ -520,7 +521,7 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
             const newWallets = reconcileWalletList();
 
             // Non-active wallet: reflect its new account/feature state in the list only.
-            if (!state.connectedWallet || state.connectedWallet.name !== walletName) {
+            if (!state.connectedWallet || getWalletForHandle(state.connectedWallet) !== wallet) {
                 updateState({ wallets: newWallets });
                 return;
             }

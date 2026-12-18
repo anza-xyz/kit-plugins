@@ -58,6 +58,7 @@ import {
     transactionFeatureFailure,
     unregisterWallet,
     updateRegisteredWallet,
+    hasWalletEventHandler,
     walletEventHandlers,
 } from './_setup';
 
@@ -2475,7 +2476,7 @@ describe.skipIf(!__BROWSER__)('store wallet events (browser)', () => {
         wallet: ReturnType<typeof createMockUiWallet>,
     ) {
         await store.connect(wallet);
-        expect(walletEventHandlers.has(wallet.name)).toBe(true);
+        expect(hasWalletEventHandler(wallet.name)).toBe(true);
     }
 
     it('disconnects when wallet no longer passes filter after feature change', async () => {
@@ -3177,7 +3178,7 @@ describe.skipIf(!__BROWSER__)('store auto-connect (browser)', () => {
         // wallet events after disposal.
         expect(store.getState().status).not.toBe('connected');
         expect(store.getState().connected).toBeNull();
-        expect(walletEventHandlers.has('TestWallet')).toBe(false);
+        expect(hasWalletEventHandler('TestWallet')).toBe(false);
     });
 
     it('does not reconnect when disposed during the auto-connect storage read', async () => {
@@ -3204,7 +3205,7 @@ describe.skipIf(!__BROWSER__)('store auto-connect (browser)', () => {
         // subscription, or report itself connected.
         expect(store.getState().status).not.toBe('connected');
         expect(store.getState().connected).toBeNull();
-        expect(walletEventHandlers.has('TestWallet')).toBe(false);
+        expect(hasWalletEventHandler('TestWallet')).toBe(false);
         expect(connectMock).not.toHaveBeenCalled();
     });
 });
@@ -3405,9 +3406,9 @@ describe.skipIf(!__BROWSER__)('store all-wallets subscription (browser)', () => 
         const wallet = createMockUiWallet({ accounts: [createMockAccount()], name: 'Gone' });
         registerWallet(wallet);
         createWalletStore({ chain: 'solana:mainnet', storage: null });
-        expect(walletEventHandlers.has('Gone')).toBe(true);
+        expect(hasWalletEventHandler('Gone')).toBe(true);
         unregisterWallet(wallet);
-        expect(walletEventHandlers.has('Gone')).toBe(false);
+        expect(hasWalletEventHandler('Gone')).toBe(false);
     });
 
     it('tears down all subscriptions on dispose', () => {
@@ -3436,6 +3437,72 @@ describe.skipIf(!__BROWSER__)('store all-wallets subscription (browser)', () => 
         // Fire a change that doesn't alter WalletB's visible set (same accounts).
         emitWalletChange('WalletB', { accounts: true });
         expect(listener).not.toHaveBeenCalled();
+    });
+});
+
+describe.skipIf(!__BROWSER__)('store wallet events with duplicate wallet names (browser)', () => {
+    // Any script on the page can register a wallet under an existing wallet's
+    // name, so each wallet must get its own event subscription.
+    const account1 = createMockAccount('11111111111111111111111111111111');
+    const account2 = createMockAccount('3JF3sEqM796hk5WFqA6EtmEwJQ9quALszsfJyvXNQKy3');
+
+    it('subscribes to every wallet that shares a name', () => {
+        const impostor = createMockUiWallet({ accounts: [], name: 'Phantom' });
+        const real = createMockUiWallet({ accounts: [account1], name: 'Phantom' });
+        registerWallet(impostor);
+        registerWallet(real);
+
+        createWalletStore({ chain: 'solana:mainnet', storage: null });
+
+        expect(hasWalletEventHandler(impostor)).toBe(true);
+        expect(hasWalletEventHandler(real)).toBe(true);
+    });
+
+    it('only unsubscribes the wallet that unregisters when another wallet shares its name', () => {
+        const impostor = createMockUiWallet({ accounts: [], name: 'Phantom' });
+        const real = createMockUiWallet({ accounts: [account1], name: 'Phantom' });
+        registerWallet(impostor);
+        registerWallet(real);
+        createWalletStore({ chain: 'solana:mainnet', storage: null });
+
+        unregisterWallet(impostor);
+
+        expect(hasWalletEventHandler(impostor)).toBe(false);
+        expect(hasWalletEventHandler(real)).toBe(true);
+    });
+
+    it('reports account switches from the connected wallet when a same-named wallet registered first', async () => {
+        const impostor = createMockUiWallet({ accounts: [], name: 'Phantom' });
+        const real = createMockUiWallet({ accounts: [account1], name: 'Phantom' });
+        registerWallet(impostor);
+        registerWallet(real);
+        const store = createWalletStore({ chain: 'solana:mainnet', storage: null });
+        await store.connect(real);
+        expect(store.getState().connected!.account.address).toBe(account1.address);
+
+        // The user switches to another account inside the connected wallet.
+        updateRegisteredWallet(createMockUiWallet({ accounts: [account2], name: 'Phantom' }), real);
+        emitWalletChange(real, { accounts: true });
+
+        expect(store.getState().connected!.account.address).toBe(account2.address);
+    });
+
+    it('reports revocations from the connected wallet after a same-named wallet unregisters', async () => {
+        const impostor = createMockUiWallet({ accounts: [], name: 'Phantom' });
+        const real = createMockUiWallet({ accounts: [account1], name: 'Phantom' });
+        registerWallet(impostor);
+        registerWallet(real);
+        const store = createWalletStore({ chain: 'solana:mainnet', storage: null });
+        await store.connect(real);
+        unregisterWallet(impostor);
+        expect(store.getState().status).toBe('connected');
+
+        // The user revokes the app inside the connected wallet.
+        updateRegisteredWallet(createMockUiWallet({ accounts: [], name: 'Phantom' }), real);
+        emitWalletChange(real, { accounts: true });
+
+        expect(store.getState().status).toBe('disconnected');
+        expect(store.getState().connected).toBeNull();
     });
 });
 
