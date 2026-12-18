@@ -166,16 +166,17 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
     const listeners = new Set<() => void>();
     const signerListeners = new Set<() => void>();
     // One `standard:events change` subscription per discovered wallet, keyed by
-    // name (the stable identity; the UiWallet handle regenerates on changes). The
-    // underlying subscription attaches to the raw wallet's events, so it survives
-    // handle regeneration — no need to resubscribe when a wallet's accounts change.
-    const walletEventSubscriptions = new Map<string, () => void>();
+    // the underlying `Wallet` (the stable identity; the UiWallet handle
+    // regenerates on changes, and names aren't unique). The subscription attaches
+    // to the raw wallet's events, so it survives handle regeneration — no need to
+    // resubscribe when a wallet's accounts change.
+    const walletEventSubscriptions = new Map<Wallet, () => void>();
     let reconnectCleanup: (() => void) | null = null;
     let userHasSelected = false;
     let connectGeneration = 0;
     let disposed = false;
     // Wallet that is in the process of disconnecting, stored to guard against re-connecting to it if a future connect fails
-    let disconnectingWalletName: string | null = null;
+    let disconnectingWallet: Wallet | null = null;
     // Deferred backing `whenReady`. Created lazily while the status is transient
     // (see `isWalletWarmingUp`) and resolved by `updateState` once the status
     // settles, so `whenReady` can hand out a stable promise for the duration of
@@ -392,30 +393,36 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
     // out of the list (and thus in or out of this map) when their eligibility
     // changes.
     function syncWalletEventSubscriptions(wallets: readonly UiWallet[]): void {
-        const names = new Set(wallets.map(w => w.name));
-        for (const [name, cleanup] of walletEventSubscriptions) {
-            if (!names.has(name)) {
+        const current = new Map(wallets.map(w => [getWalletForHandle(w), w]));
+        for (const [wallet, cleanup] of walletEventSubscriptions) {
+            if (!current.has(wallet)) {
                 cleanup();
-                walletEventSubscriptions.delete(name);
+                walletEventSubscriptions.delete(wallet);
             }
         }
-        for (const w of wallets) {
-            if (!walletEventSubscriptions.has(w.name)) {
-                walletEventSubscriptions.set(w.name, subscribeToWalletEvents(w));
+        for (const [wallet, uiWallet] of current) {
+            if (!walletEventSubscriptions.has(wallet)) {
+                walletEventSubscriptions.set(wallet, subscribeToWalletEvents(uiWallet));
             }
         }
     }
 
-    // True if a wallet matching `uiWallet` (by name) is currently registered and
-    // passes the filter. Used to re-check membership after an awaited connect /
-    // sign-in / silent reconnect resolves: the wallet may have unregistered (or
-    // dropped a required feature/chain) while its prompt was open, and the
-    // unregister handler can't tear down a connection that hasn't been
-    // established yet. Compared by name — the same identity the unregister
-    // handler uses — because the wallet-ui registry hands back a fresh UiWallet
-    // reference once connect adds accounts, so reference equality would not hold.
+    // True if both handles belong to the same underlying wallet. Wallets are
+    // compared by their `Wallet` rather than their name, because names aren't
+    // unique (any script on the page can register a wallet with an existing
+    // wallet's name), nor by handle reference, because the wallet-ui registry
+    // hands back a fresh UiWallet once a wallet's accounts change.
+    function isSameWallet(a: UiWallet, b: UiWallet): boolean {
+        return getWalletForHandle(a) === getWalletForHandle(b);
+    }
+
+    // True if `uiWallet` is currently registered and passes the filter. Used to
+    // re-check membership after an awaited connect / sign-in / silent reconnect
+    // resolves: the wallet may have unregistered (or dropped a required
+    // feature/chain) while its prompt was open, and the unregister handler
+    // can't tear down a connection that hasn't been established yet.
     function isWalletStillAvailable(uiWallet: UiWallet): boolean {
-        return buildWalletList().some(w => w.name === uiWallet.name);
+        return buildWalletList().some(w => isSameWallet(w, uiWallet));
     }
 
     // True if more than one registered wallet has this name. Wallet names
@@ -441,7 +448,7 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
         const updates: Partial<WalletStoreState> = { wallets: newWallets };
 
         // If the connected wallet was unregistered, disconnect locally.
-        if (state.connectedWallet && !newWallets.some(w => w.name === state.connectedWallet!.name)) {
+        if (state.connectedWallet && !newWallets.some(w => isSameWallet(w, state.connectedWallet!))) {
             updates.connectedWallet = null;
             updates.account = null;
             updates.signer = null;
@@ -470,7 +477,7 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
         // itself connected.
         if (disposed) return;
         const signerState = deriveAccountSignerState(account);
-        disconnectingWalletName = null;
+        disconnectingWallet = null;
         // Reconcile `wallets` alongside the connection: `connect`/`signIn`/silent
         // reconnect authorize accounts on the underlying wallet, which regenerates
         // its registry handle. Without rebuilding the list here, `getState().wallets`
@@ -504,7 +511,7 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
             uiWallet,
             StandardEvents,
         ) as StandardEventsFeature[typeof StandardEvents];
-        const walletName = uiWallet.name;
+        const wallet = getWalletForHandle(uiWallet);
 
         // The handler intentionally ignores the changed-property flags
         // (`accounts`, `chains`, `features`) the wallet passes and instead
@@ -520,7 +527,7 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
             const newWallets = reconcileWalletList();
 
             // Non-active wallet: reflect its new account/feature state in the list only.
-            if (!state.connectedWallet || state.connectedWallet.name !== walletName) {
+            if (!state.connectedWallet || getWalletForHandle(state.connectedWallet) !== wallet) {
                 updateState({ wallets: newWallets });
                 return;
             }
@@ -651,13 +658,13 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
             return;
         }
 
-        const isActive = state.connectedWallet != null && state.connectedWallet.name === target.name;
+        const isActive = state.connectedWallet != null && isSameWallet(state.connectedWallet, target);
 
         if (isActive) {
             const currentWallet = state.connectedWallet!;
             // Bump generation so this disconnect supersedes any in-flight connect/signIn.
             const generation = ++connectGeneration;
-            disconnectingWalletName = currentWallet.name;
+            disconnectingWallet = getWalletForHandle(currentWallet);
             updateState({ status: 'disconnecting' });
             try {
                 if (currentWallet.features.includes(StandardDisconnect)) {
@@ -686,8 +693,9 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
         }
         // Guard against a concurrent select/connect into this wallet for the await;
         // restore the prior marker afterward (it may belong to an active disconnect).
-        const prevDisconnecting = disconnectingWalletName;
-        disconnectingWalletName = refreshedTarget.name;
+        const prevDisconnecting = disconnectingWallet;
+        const targetWallet = getWalletForHandle(refreshedTarget);
+        disconnectingWallet = targetWallet;
         try {
             const disconnectFeature = getWalletFeature(
                 refreshedTarget,
@@ -695,8 +703,8 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
             ) as StandardDisconnectFeature[typeof StandardDisconnect];
             await disconnectFeature.disconnect();
         } finally {
-            if (disconnectingWalletName === refreshedTarget.name) {
-                disconnectingWalletName = prevDisconnecting;
+            if (disconnectingWallet === targetWallet) {
+                disconnectingWallet = prevDisconnecting;
             }
             // Reflect the now-empty accounts immediately — but only if the store
             // is still live. If it was disposed while `standard:disconnect`
@@ -713,7 +721,7 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
     }
 
     function disconnectLocally(): void {
-        disconnectingWalletName = null;
+        disconnectingWallet = null;
 
         updateState({
             account: null,
@@ -745,7 +753,11 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
     // owns.
     function revertToPreviousConnectionOrDisconnect(): void {
         // Don't revive a wallet with disconnect in progress
-        if (state.connectedWallet && state.account && state.connectedWallet.name !== disconnectingWalletName) {
+        if (
+            state.connectedWallet &&
+            state.account &&
+            getWalletForHandle(state.connectedWallet) !== disconnectingWallet
+        ) {
             updateState({ status: 'connected' });
         } else {
             disconnectLocally();
@@ -777,7 +789,7 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
         }
 
         // Reject selecting into a wallet that is mid-disconnect.
-        if (owner.name === disconnectingWalletName) {
+        if (getWalletForHandle(owner) === disconnectingWallet) {
             throw new SolanaError(SOLANA_ERROR__WALLET__NOT_CONNECTED, { operation: 'selectAccount' });
         }
 
