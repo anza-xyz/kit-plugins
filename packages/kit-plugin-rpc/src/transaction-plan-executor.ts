@@ -59,6 +59,7 @@ import {
  * @returns A plugin that adds `client.sendTransaction` and `client.sendTransactions`.
  * @throws If the client has no `rpc` or no `rpcSubscriptions` set, or no
  * transaction planning functions set.
+ * @throws RangeError if `maxConcurrency` is not greater than zero.
  *
  * @example
  * ```ts
@@ -107,6 +108,7 @@ export function rpcTransactionPlanSendingExecutor(config: RpcTransactionPlanExec
  * @param config - Optional configuration for the signing executor.
  * @returns A plugin that adds `client.signTransaction` and `client.signTransactions`.
  * @throws If the client has no RPC or no transaction planning functions set.
+ * @throws RangeError if `maxConcurrency` is not greater than zero.
  *
  * @example
  * ```ts
@@ -220,7 +222,7 @@ export type RpcTransactionPlanExecutorConfig = {
     getComputeUnitLimitFromEstimate?: (estimatedComputeUnits: number) => number;
     /**
      * The maximum number of concurrent executions allowed.
-     * Defaults to 10.
+     * Must be greater than zero. Defaults to 10.
      */
     maxConcurrency?: number;
     /**
@@ -265,7 +267,8 @@ export type RpcTransactionPlanSigningExecutorConfig = {
     getComputeUnitLimitFromEstimate?: (estimatedComputeUnits: number) => number;
     /**
      * The maximum number of transactions prepared and signed concurrently
-     * across all calls to this signing executor. Defaults to 10.
+     * across all calls to this signing executor. Must be greater than zero.
+     * Defaults to 10.
      */
     maxConcurrency?: number;
 };
@@ -635,6 +638,10 @@ function limitFunction<TArguments extends unknown[], TReturnType>(
     fn: (...args: TArguments) => PromiseLike<TReturnType>,
     maxConcurrency: number,
 ): (...args: TArguments) => Promise<TReturnType> {
+    if (!(maxConcurrency > 0)) {
+        throw new RangeError('maxConcurrency must be greater than zero.');
+    }
+
     let running = 0;
     const queue: Array<{
         args: TArguments;

@@ -42,7 +42,7 @@ All options are provided via a `SolanaRpcConfig` object:
 - `rpcConfig`: Optional configuration forwarded to `createSolanaRpc`.
 - `rpcSubscriptionsConfig`: Optional configuration forwarded to `createSolanaRpcSubscriptions`.
 - `transactionConfig`: Options to configure how transaction messages are created, such as the transaction version, priority fees, or the maximum number of instructions per transaction. See the `rpcTransactionPlanner` options below.
-- `maxConcurrency`: Maximum number of concurrent transaction executions in the sending executor and transaction preparations in the signing executor. The executors have independent limits. Defaults to 10.
+- `maxConcurrency`: Maximum number of concurrent transaction executions in the sending executor and transaction preparations in the signing executor. The executors have independent limits. Must be greater than zero. Defaults to 10.
 - `skipPreflight`: Whether to always skip preflight simulation. Defaults to `false`.
 
 ### Features
@@ -315,7 +315,7 @@ All options are provided via a `RpcTransactionPlanExecutorConfig` object:
 
 - `estimateResourceLimits`: Whether to estimate and set resource limits by simulating before sending (default: `true`). This should match the `estimateResourceLimits` option on the planner; `solanaRpc` keeps them in sync automatically.
 - `getComputeUnitLimitFromEstimate`: A `(estimatedComputeUnits: number) => number` function that maps the estimated compute unit consumption to the compute unit limit to set, adding headroom for variation between simulation and execution. Defaults to a function that adds a buffer on top of the estimate of at least 300 compute units, or a margin that decays linearly from 10% at low estimates to 2% at 500,000 compute units and above, whichever is greater. The result is always capped at 1,400,000 (the per-transaction maximum).
-- `maxConcurrency`: Maximum number of concurrent executions (default: 10).
+- `maxConcurrency`: Maximum number of concurrent executions. Must be greater than zero. Defaults to 10.
 - `skipPreflight`: Whether to skip the preflight simulation when sending transactions (default: `false`).
 
 ### Result context
@@ -420,7 +420,7 @@ All options are provided via a `RpcTransactionPlanSigningExecutorConfig` object:
 
 - `estimateResourceLimits`: Whether to estimate and set resource limits by simulating before signing (default: `true`). This should match the `estimateResourceLimits` option on the planner; `solanaRpc` keeps them in sync automatically.
 - `getComputeUnitLimitFromEstimate`: A `(estimatedComputeUnits: number) => number` function that maps estimated compute unit consumption to the limit to set. It uses the same default buffer and 1.4M-unit cap as the sending executor.
-- `maxConcurrency`: Maximum number of transactions prepared and signed concurrently across all calls to this installed signing executor (default: 10). This bounds resource limit simulations and signer requests together, and is independent from the sending executor.
+- `maxConcurrency`: Maximum number of transactions prepared and signed concurrently across all calls to this installed signing executor. Must be greater than zero. Defaults to 10. This bounds resource limit simulations and signer requests together, and is independent from the sending executor.
 
 ### Result context
 
