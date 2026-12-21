@@ -57,8 +57,8 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.1(@types/node@26.6.12)(yaml@2.9.1))
       ws:
-        specifier: ^8.23.2
-        version: 8.23.2
+        specifier: ^8.23.3
+        version: 8.23.4
 
   examples/token-airdrop:
     dependencies:
@@ -2456,8 +2456,8 @@ packages:
     engines: {node: '>=20.11'}
     hasBin: true
 
-  ws@8.23.2:
-    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3439,7 +3439,7 @@ snapshots:
       '@solana/functional': 8.6.0(typescript@7.0.2)
       '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
       '@solana/subscribable': 8.6.0(typescript@7.0.2)
-      ws: 8.23.2
+      ws: 8.23.4
     optionalDependencies:
       typescript: 7.0.2
     transitivePeerDependencies:
@@ -4036,7 +4036,7 @@ snapshots:
       buffer-image-size: 0.6.4
       entities: 7.0.1
       whatwg-mimetype: 3.0.0
-      ws: 8.23.2
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -4470,6 +4470,6 @@ snapshots:
 
   why-is-node-running@3.2.1: {}
 
-  ws@8.23.2: {}
+  ws@8.23.4: {}
 
   yaml@2.9.1: {}
