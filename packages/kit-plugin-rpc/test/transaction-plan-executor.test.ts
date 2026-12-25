@@ -62,6 +62,23 @@ beforeEach(() => {
     vi.clearAllMocks();
 });
 
+describe('maxConcurrency', () => {
+    const payer = {} as TransactionSigner;
+    const rpc = {} as Rpc<SolanaRpcApi>;
+    const rpcSubscriptions = {} as RpcSubscriptions<SolanaRpcSubscriptionsApi>;
+    const client = createClient()
+        .use(() => ({ payer, rpc, rpcSubscriptions }))
+        .use(rpcTransactionPlanner());
+
+    it.each([0, -1, NaN])('rejects %i when installing the sending executor', maxConcurrency => {
+        expect(() => client.use(rpcTransactionPlanSendingExecutor({ maxConcurrency }))).toThrow(RangeError);
+    });
+
+    it.each([0, -1, NaN])('rejects %i when installing the signing executor', maxConcurrency => {
+        expect(() => client.use(rpcTransactionPlanSigningExecutor({ maxConcurrency }))).toThrow(RangeError);
+    });
+});
+
 describe('rpcTransactionPlanSendingExecutor', () => {
     it('adds sendTransaction and sendTransactions to the client', async () => {
         const payer = await generateKeyPairSigner();

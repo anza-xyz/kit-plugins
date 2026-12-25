@@ -78,7 +78,7 @@ export type SolanaRpcConfig<TClusterUrl extends ClusterUrl = ClusterUrl> = Solan
      * installed executor. This limits transaction execution in the sending
      * executor and transaction preparation and signing in the signing
      * executor. The executors maintain independent concurrency budgets.
-     * Defaults to 10 for each executor.
+     * Must be greater than zero. Defaults to 10 for each executor.
      */
     maxConcurrency?: number;
     /**
