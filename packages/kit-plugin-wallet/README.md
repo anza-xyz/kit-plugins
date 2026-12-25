@@ -131,6 +131,8 @@ All wallet state is accessed via `client.wallet.getState()`, which returns a ref
     const canSendV0 = connected?.supportedTransactionVersions.has(0) ?? false;
     ```
 
+    Before signing or sending, the connected signer checks the full batch against the versions declared by the wallet feature it calls. If the feature declares no versions, it rejects nonempty batches. To use a different version, configure the transaction planner explicitly (for example, `transactionConfig: { version: 0 }` with `solanaRpc`).
+
 - **`getState().status`** — The current connection status: `'pending'`, `'disconnected'`, `'connecting'`, `'connected'`, `'disconnecting'`, or `'reconnecting'`.
 
 - **`getState().reconnectingTo`** — The persisted account currently being reconnected, or `null` when it is unavailable. Use this to keep the wallet identity visible with a loading indicator during silent reconnect; no signer is exposed until the connection succeeds.

@@ -6,7 +6,10 @@ import {
     getAddressEncoder,
     getOffchainMessageDecoder,
     getPublicKeyFromAddress,
+    getTransactionVersionDecoder,
     isSignatureBytes,
+    isTransactionModifyingSigner,
+    isTransactionSendingSigner,
     type OffchainMessage,
     type OffchainMessageEnvelope,
     type ReadonlyUint8Array,
@@ -21,6 +24,7 @@ import {
     SOLANA_ERROR__WALLET__INVALID_NUMBER_OF_OUTPUTS,
     SOLANA_ERROR__WALLET__NOT_CONNECTED,
     SolanaError,
+    type Transaction,
     verifySignature,
 } from '@solana/kit';
 import { createSignerFromWalletAccount } from '@solana/wallet-account-signer';
@@ -115,6 +119,35 @@ const NO_TRANSACTION_VERSIONS: ReadonlySet<SolanaTransactionVersion> = new Set()
 
 // The features that carry `supportedTransactionVersions`.
 const TRANSACTION_SIGNING_FEATURES = [SolanaSignAndSendTransaction, SolanaSignTransaction] as const;
+
+function getTransactionSigningFeature(account: UiWalletAccount, name: (typeof TRANSACTION_SIGNING_FEATURES)[number]) {
+    return getWalletAccountFeature(account, name) as
+        | SolanaSignAndSendTransactionFeature[typeof SolanaSignAndSendTransaction]
+        | SolanaSignTransactionFeature[typeof SolanaSignTransaction];
+}
+
+function assertSupportedTransactionVersions(
+    account: UiWalletAccount,
+    name: (typeof TRANSACTION_SIGNING_FEATURES)[number],
+    transactions: readonly Transaction[],
+): void {
+    if (transactions.length === 0) return;
+    const { supportedTransactionVersions } = getTransactionSigningFeature(account, name);
+    const versions = Array.isArray(supportedTransactionVersions) ? supportedTransactionVersions : [];
+    const decoder = getTransactionVersionDecoder();
+    for (const { messageBytes } of transactions) {
+        const version = decoder.decode(messageBytes);
+        if (!versions.includes(version)) {
+            const walletName = getWalletForHandle(account).name;
+            throw new Error(
+                `${walletName} does not support transaction version ${version}. ` +
+                    (versions.length
+                        ? `Supported versions: ${versions.join(', ')}.`
+                        : 'The wallet declares no supported versions.'),
+            );
+        }
+    }
+}
 
 // -- Store ------------------------------------------------------------------
 
@@ -292,7 +325,24 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
             // doesn't support — which we catch below. Non-Solana chains
             // therefore degrade to `signer: null`, matching the read-only
             // wallet contract.
-            return createSignerFromWalletAccount(account, config.chain);
+            const signer = createSignerFromWalletAccount(account, config.chain);
+            return Object.freeze({
+                ...signer,
+                ...(isTransactionModifyingSigner(signer) && {
+                    async modifyAndSignTransactions(transactions, options) {
+                        options?.abortSignal?.throwIfAborted();
+                        assertSupportedTransactionVersions(account, SolanaSignTransaction, transactions);
+                        return await signer.modifyAndSignTransactions(transactions, options);
+                    },
+                }),
+                ...(isTransactionSendingSigner(signer) && {
+                    async signAndSendTransactions(transactions, options) {
+                        options?.abortSignal?.throwIfAborted();
+                        assertSupportedTransactionVersions(account, SolanaSignAndSendTransaction, transactions);
+                        return await signer.signAndSendTransactions(transactions, options);
+                    },
+                }),
+            } satisfies WalletSigner);
         } catch {
             // Wallet doesn't support signing (read-only / watch wallet, or a
             // non-Solana chain).
@@ -321,12 +371,9 @@ export function createWalletStore(config: WalletPluginConfig): WalletStore {
         const featureNames = TRANSACTION_SIGNING_FEATURES.filter(name => account.features.includes(name));
         if (featureNames.length === 0) return NO_TRANSACTION_VERSIONS;
         try {
-            const [first, ...rest] = featureNames.map(name => {
-                const feature = getWalletAccountFeature(account, name) as
-                    | SolanaSignAndSendTransactionFeature[typeof SolanaSignAndSendTransaction]
-                    | SolanaSignTransactionFeature[typeof SolanaSignTransaction];
-                return feature.supportedTransactionVersions;
-            });
+            const [first, ...rest] = featureNames.map(
+                name => getTransactionSigningFeature(account, name).supportedTransactionVersions,
+            );
             return new Set(first.filter(version => rest.every(versions => versions.includes(version))));
         } catch {
             return NO_TRANSACTION_VERSIONS;
