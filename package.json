@@ -10,21 +10,21 @@
     },
     "devDependencies": {
         "@changesets/changelog-github": "^2.0.1",
-        "@changesets/cli": "^3.1.0",
+        "@changesets/cli": "^3.2.0",
         "@solana-config/oxc": "^0.1.1",
         "@solana/kit": "^8.6.0",
         "@types/node": "^26",
         "agadoo": "^3.0.0",
         "happy-dom": "^21.0.4",
-        "oxfmt": "^0.82.0",
-        "oxlint": "^1.97.0",
-        "oxlint-tsgolint": "^7.0.2009",
-        "rimraf": "6.1.4",
+        "oxfmt": "^0.84.0",
+        "oxlint": "^1.99.0",
+        "oxlint-tsgolint": "^7.1.2000",
+        "rimraf": "6.1.6",
         "tsup": "^9.0.0",
-        "turbo": "^2.11.14",
-        "typescript": "^7.0.2",
+        "turbo": "^2.11.17",
+        "typescript": "^7.1.2",
         "vitest": "^5.1.2",
-        "ws": "^8.23.1"
+        "ws": "^8.23.3"
     },
     "engines": {
         "node": ">=22.0"

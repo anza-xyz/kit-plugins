@@ -15,17 +15,17 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1
       '@changesets/cli':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.2.0
+        version: 3.2.0
       '@solana-config/oxc':
         specifier: ^0.1.1
-        version: 0.1.1(oxfmt@0.82.0)(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))
+        version: 0.1.1(oxfmt@0.84.0)(oxlint@1.99.0(oxlint-tsgolint@7.1.2000))
       '@solana/kit':
         specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        version: 8.6.0(typescript@7.1.2)
       '@types/node':
         specifier: ^26
-        version: 26.6.11
+        version: 26.6.12
       agadoo:
         specifier: ^3.0.0
         version: 3.0.0
@@ -33,44 +33,44 @@ importers:
         specifier: ^21.0.4
         version: 21.0.4
       oxfmt:
-        specifier: ^0.82.0
-        version: 0.82.0
+        specifier: ^0.84.0
+        version: 0.84.0
       oxlint:
-        specifier: ^1.97.0
-        version: 1.97.0(oxlint-tsgolint@7.0.2009)
+        specifier: ^1.99.0
+        version: 1.99.0(oxlint-tsgolint@7.1.2000)
       oxlint-tsgolint:
-        specifier: ^7.0.2009
-        version: 7.0.2009
+        specifier: ^7.1.2000
+        version: 7.1.2000
       rimraf:
-        specifier: 6.1.4
-        version: 6.1.4
+        specifier: 6.1.6
+        version: 6.1.6
       tsup:
         specifier: ^9.0.0
-        version: 9.0.0(postcss@8.5.34)(typescript@7.0.2)(yaml@2.9.1)
+        version: 9.0.0(postcss@8.5.35)(typescript@7.1.2)(yaml@2.9.1)
       turbo:
-        specifier: ^2.11.14
-        version: 2.11.14
+        specifier: ^2.11.17
+        version: 2.11.17
       typescript:
-        specifier: ^7.0.2
-        version: 7.0.2
+        specifier: ^7.1.2
+        version: 7.1.2
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@7.3.1(@types/node@26.6.11)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.1(@types/node@26.6.12)(yaml@2.9.1))
       ws:
-        specifier: ^8.23.1
-        version: 8.23.1
+        specifier: ^8.23.3
+        version: 8.23.4
 
   examples/token-airdrop:
     dependencies:
       '@solana-program/system':
         specifier: ^0.16.0
-        version: 0.16.0(@solana/kit@8.6.0(typescript@7.0.2))
+        version: 0.16.0(@solana/kit@8.6.0(typescript@7.1.2))
       '@solana-program/token':
-        specifier: ^0.18.0
-        version: 0.18.0(@solana/kit@8.6.0(typescript@7.0.2))
+        specifier: ^0.19.0
+        version: 0.19.0(@solana/kit@8.6.0(typescript@7.1.2))
       '@solana/kit':
         specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        version: 8.6.0(typescript@7.1.2)
       '@solana/kit-plugin-rpc':
         specifier: workspace:*
         version: link:../../packages/kit-plugin-rpc
@@ -82,10 +82,10 @@ importers:
     dependencies:
       '@solana-program/system':
         specifier: ^0.16.0
-        version: 0.16.0(@solana/kit@8.6.0(typescript@7.0.2))
+        version: 0.16.0(@solana/kit@8.6.0(typescript@7.1.2))
       '@solana/kit':
         specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        version: 8.6.0(typescript@7.1.2)
       '@solana/kit-plugin-rpc':
         specifier: workspace:*
         version: link:../../packages/kit-plugin-rpc
@@ -97,29 +97,29 @@ importers:
     dependencies:
       '@solana/kit':
         specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        version: 8.6.0(typescript@7.1.2)
 
   packages/kit-plugin-litesvm:
     dependencies:
       '@solana/kit':
         specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        version: 8.6.0(typescript@7.1.2)
       '@solana/kit-plugin-instruction-plan':
         specifier: workspace:*
         version: link:../kit-plugin-instruction-plan
       litesvm:
-        specifier: ^1.6.3
-        version: 1.6.3(typescript@7.0.2)
+        specifier: ^1.6.4
+        version: 1.6.4(typescript@7.1.2)
     devDependencies:
       '@solana-program/system':
         specifier: ^0.16.0
-        version: 0.16.0(@solana/kit@8.6.0(typescript@7.0.2))
+        version: 0.16.0(@solana/kit@8.6.0(typescript@7.1.2))
 
   packages/kit-plugin-rpc:
     dependencies:
       '@solana/kit':
         specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        version: 8.6.0(typescript@7.1.2)
       '@solana/kit-plugin-instruction-plan':
         specifier: workspace:*
         version: link:../kit-plugin-instruction-plan
@@ -128,16 +128,16 @@ importers:
     dependencies:
       '@solana/kit':
         specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        version: 8.6.0(typescript@7.1.2)
 
   packages/kit-plugin-wallet:
     dependencies:
       '@solana/kit':
         specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        version: 8.6.0(typescript@7.1.2)
       '@solana/wallet-account-signer':
-        specifier: ^8.6.0
-        version: 8.6.0(typescript@7.0.2)
+        specifier: ^8.7.0
+        version: 8.7.0(typescript@7.1.2)
       '@solana/wallet-standard-chains':
         specifier: ^1.1.2
         version: 1.1.2
@@ -164,14 +164,14 @@ importers:
         version: 1.1.1
     devDependencies:
       '@solana/react':
-        specifier: ^8.6.0
-        version: 8.6.0(@solana/kit@8.6.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)
+        specifier: ^8.7.0
+        version: 8.7.0(@solana/kit@8.6.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
       '@testing-library/react':
         specifier: ^16.3.3
-        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.3.3(@testing-library/dom@10.4.1)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/react':
-        specifier: ^19.3.3
-        version: 19.3.3
+        specifier: ^19.3.4
+        version: 19.3.4
       '@wallet-standard/errors':
         specifier: ^0.1.2
         version: 0.1.2
@@ -184,16 +184,16 @@ importers:
 
 packages:
 
-  '@babel/code-frame@7.29.17':
-    resolution: {integrity: sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA==}
+  '@babel/code-frame@7.29.20':
+    resolution: {integrity: sha512-ftjFDL2cqMzvvK/x59SijatQjZM4E3T3bPdE7SyLerjEKvoVwQ6KZHGNqadPM75GWCIWNf6oH5HhF+0zP1bVIA==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/helper-validator-identifier@7.29.17':
-    resolution: {integrity: sha512-AG+olLB+teKhkQ2WYJeaZqJwNLjtWTz1waQIP/tEYITzVzpdHLP7IXx2c/bH2JTsNCgvWlkqdCv91xcb8lul8Q==}
+  '@babel/helper-validator-identifier@7.29.20':
+    resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/runtime@7.29.17':
-    resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
+  '@babel/runtime@7.29.20':
+    resolution: {integrity: sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==}
     engines: {node: '>=6.9.0'}
 
   '@babel/runtime@7.29.7':
@@ -216,8 +216,8 @@ packages:
     resolution: {integrity: sha512-mIHmO9iMRPcdORzrhY1ZwyQ+rPj6PxjzjjidyIhYEYepr4Sqy9cZiVpzPCd5YMywEa3XR2t7BJk5CHVmtCx/DQ==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@changesets/cli@3.1.0':
-    resolution: {integrity: sha512-5kiOk7//PkF2M0kdSR/cAlGVSCRH7BGTLjoR3KL/AVUw5/mnT0xFsCh1atajczKbup8tKDnG4UIW2ZpFHn62fw==}
+  '@changesets/cli@3.2.0':
+    resolution: {integrity: sha512-nvhvc22zwAbkKSmI41TWmPRpd749zFxabr8rxl7cV8cUrp5N5d8o+I3QhOR3tjjypweY1QpV0b4Q2FEeqzeAfA==}
     engines: {node: ^22.11 || ^24 || >=26, npm: '>=10.9.0', pnpm: '>=10.0.0', yarn: '>=4.5.2'}
     hasBin: true
 
@@ -265,8 +265,8 @@ packages:
     resolution: {integrity: sha512-UmpOTft7EIMCJRpLy5oy8rLNXdyhTBMMOaNi5t4B/2zEiluyys3pKc1jBXDE22SXmmwMgKtJ/m2qxgD/w1iJJA==}
     engines: {node: ^22.11 || ^24 || >=26}
 
-  '@changesets/write@1.1.0':
-    resolution: {integrity: sha512-kB0RCF6bybhXpkCi9Gc9gGksYRN/txIrTt6zJwMxhlcr1lCdZvhJz7QaMVLDaLPHBn+Jnr0CPivPPHfez5kLDA==}
+  '@changesets/write@1.1.1':
+    resolution: {integrity: sha512-IZOnD8uQMPUmVSYZcr7wKtZ31xDFuI1ftpAqZ7oHkKmy681jJstugmVqL/mlKU6s4CjC3r3gv2W9go6wancHPA==}
     engines: {node: ^22.11 || ^24 || >=26}
 
   '@clack/core@1.6.0':
@@ -589,8 +589,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+  '@isaacs/nonrecursive-glob-match@1.1.10':
+    resolution: {integrity: sha512-pQMvZGBgtTvvolXXMI9LP5wlvBWgSXYV9tsjn46E7oh6+LSm+xKCLwBEGblk6XUlyjcbKd1m4khoIwaiMCXs+w==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -623,260 +623,260 @@ packages:
     cpu: [x64]
     os: [linux]
 
-  '@oxfmt/binding-android-arm-eabi@0.82.0':
-    resolution: {integrity: sha512-VCKu4THx21RKLm6GskANVuZq3TMq9d6FPtGMlZuVKKmCt/J2qJmhULkHZ04c7OdcddxgnuxZRiXI9IkrzWKotA==}
+  '@oxfmt/binding-android-arm-eabi@0.84.0':
+    resolution: {integrity: sha512-K/pL2n2yRznFsEQ0eJ8esoJZ4bmH9HMOvR5ReLRg2kOGmXal3Al3X2QlZKnUyQ0XFoI8wTqen9zLD7JOZe/NKA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
 
-  '@oxfmt/binding-android-arm64@0.82.0':
-    resolution: {integrity: sha512-y2mpo+DXX7gxRbCJaBVBUbDdJ005eWQ3oA9abDbx6L08ki4CJvjYkZJdLYj63mJZCK1pNkQwX2CXtce2qlwcVA==}
+  '@oxfmt/binding-android-arm64@0.84.0':
+    resolution: {integrity: sha512-eF046IAZA5fBPuOdN5rn7ytI5SBLENEI2GsQ0VNoFlc9mYKzgasVlGtKoLtG9jVM/K/dQaTt72kjysW3sab1NA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
 
-  '@oxfmt/binding-darwin-arm64@0.82.0':
-    resolution: {integrity: sha512-UeXcNN7uCfLpdapfMmggkdQvu92IqMBKMe83YTbWBy1mNmdlOz6gxbbpP2mHFmpufHWj9xafDJn4OyQLmyEYbw==}
+  '@oxfmt/binding-darwin-arm64@0.84.0':
+    resolution: {integrity: sha512-Li6F5nf6JPxnCf6+b8fpg4Ue8IX5kas7hCVHuGnecgFQNjtX3jbBrxSiJ30bn5w5VR+lwuTkypLDsyRMxCBaMw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@oxfmt/binding-darwin-x64@0.82.0':
-    resolution: {integrity: sha512-nrJzDkGS3trdcy7Z9bYYjQzNcXJnF0t140CgTsYIL9R+6Jt4f271dQ4HKu+ojhNrKdBTDdriU3wbLRfJwZqNPA==}
+  '@oxfmt/binding-darwin-x64@0.84.0':
+    resolution: {integrity: sha512-igLkkSgEMD7qvHXNZoDBgLvTNqMprfJeyTgK8qf2yuNPeRcnqK3Pmj4UQkWlatiUUyA0470q0SgV9bIt9oXgxg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@oxfmt/binding-freebsd-x64@0.82.0':
-    resolution: {integrity: sha512-gIFcYFM2faAqIqJe/CRmZaRXQMbr6VVh+RwT/NidP2cHDPjgotBCTE9AMhVh6SYF+REzIlgrSXenucXKDvJ6EA==}
+  '@oxfmt/binding-freebsd-x64@0.84.0':
+    resolution: {integrity: sha512-heyFvuNb4HjFFEPF6cMaDuSjb1bZI3ogXcvNefQBARFO/Oi3yYwNSo1hbxmBscDPaixYCSvkcREQxSLJJ42UKA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
 
-  '@oxfmt/binding-linux-arm-gnueabihf@0.82.0':
-    resolution: {integrity: sha512-EYmPDP4v/5H80Sm+DmVgBS4P0Uc/I62VwEka+cqWUIHPSq2nPEXsbtwWfT7a/uOYOI/16NFB4fKMDQXDJpi9hg==}
+  '@oxfmt/binding-linux-arm-gnueabihf@0.84.0':
+    resolution: {integrity: sha512-driY1HgyHQhaahadFNkOK05Ijol1pfesUjfcLThAVT0w2s9Y9j3/hF1CuoEZSQbCr23GpnDTFZYVVErFz08cVw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxfmt/binding-linux-arm-musleabihf@0.82.0':
-    resolution: {integrity: sha512-rYUgpgcgRtDzYtiTBUoFa0MhesAuFHNhjI0IzRCaMtV1caIXpufRXtLpuGLjA1e/7yYajs0IV1nCd7W1612l8g==}
+  '@oxfmt/binding-linux-arm-musleabihf@0.84.0':
+    resolution: {integrity: sha512-0idV/WMxsf/J8xCGW0drJ2haoaCgX6vFbqxZBr7LsdTu65YVHTlpws1tl4RJWAHeFn3IgXVciNe3to/xGpEcXQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxfmt/binding-linux-arm64-gnu@0.82.0':
-    resolution: {integrity: sha512-iAaHj8Ci7Et5xVx5bgy//Pv0JqZYenLLfU82RxmVyWM+IpPsVw21x6j/q9jHSCfcWhaIMzwzcDQPpgy2jEz5yg==}
+  '@oxfmt/binding-linux-arm64-gnu@0.84.0':
+    resolution: {integrity: sha512-vXxxMKxUKT6hppZ0NVbIL8vRKthDCrB96x4mI08QsQjmJQCuoEL0Habvl0CbtX7c/v5CVcpn8mmY6m/wJ4v1Fg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
 
-  '@oxfmt/binding-linux-arm64-musl@0.82.0':
-    resolution: {integrity: sha512-7ponrLdm3Zs7GACIDI4K5wn7+rOZfx7S7ZrO465rGxqo9O+9jkJdAU+Y4BcF8wXNyND2SdMB2m6g49fyou+eQw==}
+  '@oxfmt/binding-linux-arm64-musl@0.84.0':
+    resolution: {integrity: sha512-bHZoNRV2r0GZQxeJUYV/35Oz13lDztT0hiMZ0Dzp7ph+/O9wQy6mM9vwMtAti7pSzLAX+raJTys55rPZz14Oxw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
 
-  '@oxfmt/binding-linux-ppc64-gnu@0.82.0':
-    resolution: {integrity: sha512-4qnpj52V4up7XOFjtWKw8ndNzq4wyZIgRq+RK/+Rsd4rF6OA85xQwzOWIHZEWheOgCBNIci0oUK8CuYcxQkPrw==}
+  '@oxfmt/binding-linux-ppc64-gnu@0.84.0':
+    resolution: {integrity: sha512-6CuAnkGFTGf9T3WmnUmvBpztxyArOQmc82nOhz8QvGazsVf+S3IwUWM164EPdfQDZtNm8tVJ9fex1KMc/h/iVw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
 
-  '@oxfmt/binding-linux-riscv64-gnu@0.82.0':
-    resolution: {integrity: sha512-Que66l/jQdJdxoNfJzx6wAQTJsb6cPKS3uwmizSgWyxGxQauulCB6GBeRpDawUV3t1cD40ZAUT5qHZ8YIRhMsg==}
+  '@oxfmt/binding-linux-riscv64-gnu@0.84.0':
+    resolution: {integrity: sha512-dwfhdQeVEd85J5Z4aYydT1R8exy7gsanMDxZecgxVB6IfgwMGFnq1RcIslLc3DB66TqNpPCdIs83X7UFjDa8JA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
 
-  '@oxfmt/binding-linux-riscv64-musl@0.82.0':
-    resolution: {integrity: sha512-l23ifF8VqIfEtiIdO8h1cxlUDlI1sOSaHqH50jSKiKb8heEZlG774UalCs/PvRMiw76KbtM4hsCOEkIyihbYAA==}
+  '@oxfmt/binding-linux-riscv64-musl@0.84.0':
+    resolution: {integrity: sha512-0ucRtYRQQsQgiMyZVwSAZc1lNgB86m//GWfr1DPy8zfK8KEZh48Jgt4wNjUlnI9uoDtmGnTtJLmEMgDOnto5Bw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
 
-  '@oxfmt/binding-linux-s390x-gnu@0.82.0':
-    resolution: {integrity: sha512-IZfgohJAgkxexV2srhQYsZPwPWpO6IuMVgouPoQWrDKmEll88pw1lNrWojw+z/EaYNzBMTNb6sy/0+xTul9g3A==}
+  '@oxfmt/binding-linux-s390x-gnu@0.84.0':
+    resolution: {integrity: sha512-jIk/4HdHouq3w3cpals8M4PmUsoNhOAgm6DijdiH9ye7ntjR3YonOXyy28pMFlE9IGVX4cUi99AFpVeQ2N9yxQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
 
-  '@oxfmt/binding-linux-x64-gnu@0.82.0':
-    resolution: {integrity: sha512-xRJgYOBXAA3Zq+ghVlqQ2G4uZbIkR6l3uSTDv3jkkkwDQ842B9/0rbZ24H7VMqIwMoGRNaaA5s2eYwxVa0TAvA==}
+  '@oxfmt/binding-linux-x64-gnu@0.84.0':
+    resolution: {integrity: sha512-s7kT/gcE/tpVxhYxWjTnzgGPW9P4pgI4e6bCf9pRq+hqtZdPy7mfn6+nzARz5LFFNZn4rD35E7Kz60yOfsp1MQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
 
-  '@oxfmt/binding-linux-x64-musl@0.82.0':
-    resolution: {integrity: sha512-nxTnm2gJHb8s6YgA7KpUvsB3tlkMLeEeRSb6FDjwe4X0Lu8aj95YSP3ht8M447Ubdl+FnYb9vypLj7VSVoBUbw==}
+  '@oxfmt/binding-linux-x64-musl@0.84.0':
+    resolution: {integrity: sha512-oGkt9pJj21mWSkWLKhSAAnqHEGgZAqubkVDPex9EihG5aUT6zepA2hoWGTdpnZCPoO49M7nOBY5r4Yc0wsztoQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
 
-  '@oxfmt/binding-openharmony-arm64@0.82.0':
-    resolution: {integrity: sha512-GePqxD9JWN8OBUI44aMTo/ZRDff3seqxOuQGlktsCZrtJMynUjtUDq/xagLM2qDj9vtH+/kpGynIyPJGs0LNqg==}
+  '@oxfmt/binding-openharmony-arm64@0.84.0':
+    resolution: {integrity: sha512-BlPy6DbULTGIXdoM34o/1anD+/Q36DOjR3HhEZykFgEWigC0SHSYXM8YwsLEeBgf7qJiS/yhzslnh85079REgQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
 
-  '@oxfmt/binding-win32-arm64-msvc@0.82.0':
-    resolution: {integrity: sha512-fze2sI6/wCJwaH9It1GG8JKKSv0pSPgZ2ZZDbUjSIE5q/BeIjYrSgFQkx4XCUY0mlCw615bMIjx7dSvlVmVARw==}
+  '@oxfmt/binding-win32-arm64-msvc@0.84.0':
+    resolution: {integrity: sha512-M4kmJmeUs8P3k6Nl21XDHf8H0tMF2F1grRi+sd26kv5keyg6DdyRUK1vtVvR654y5v6JqUxCm/7ghLGGmj0qHw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@oxfmt/binding-win32-ia32-msvc@0.82.0':
-    resolution: {integrity: sha512-DYFEtgaMCqbMylThuO8kou5iQkmz21AXvJalEtLuf8aybCml9zSwkMTgqq8hnjJaWVphly2evvEY5acS79l7Kw==}
+  '@oxfmt/binding-win32-ia32-msvc@0.84.0':
+    resolution: {integrity: sha512-G+kBfMBh9nhNNzNcccAXimhgLyPxjmB9zkHVOEmvlrWAFn3gTlB/RP72bTFyxbuPedYAA7TL4ftr5ILnBSKpOQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ia32]
     os: [win32]
 
-  '@oxfmt/binding-win32-x64-msvc@0.82.0':
-    resolution: {integrity: sha512-K3d7F9/s0e2yoRvEH8j2vE1rAUqPOpi90MdBwH0dDEDCK0Oi5BkLI2UHurhwzpXtSHKKOaJQJlUd9Emyuwq1Xg==}
+  '@oxfmt/binding-win32-x64-msvc@0.84.0':
+    resolution: {integrity: sha512-7m96vh8e7x9W5mcAXtHEVndm2GJSXZ0ixh2PaQIQXNgJ/MBVNBF1eQaElzE+a4GuRGTn4OmrPbEni1SZNDFtnA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
 
-  '@oxlint-tsgolint/darwin-arm64@7.0.2009':
-    resolution: {integrity: sha512-yPUFODKwEHNvSI54M6samyEAkjwe+Tt+MgPy5k6f2tojZ1YIEufwubkY7B8Ry2EJ3uOBGwO+lrHTfd3d3/LNeg==}
+  '@oxlint-tsgolint/darwin-arm64@7.1.2000':
+    resolution: {integrity: sha512-9HsBJhnfuM/om/Dv6Slh1YQI0zNQ5JWEMqyD3/FhhefyCJRgY6UM1mYy1yRU27nE14ZGtkEN3dA8aRSRjYcikw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@oxlint-tsgolint/darwin-x64@7.0.2009':
-    resolution: {integrity: sha512-D2LJsW2RaIcG3bi0qL3e1VMIx6xEM6xeYaoXBScOCdxsJNkaGTOMfGOgZcTlm8vk2HnsCU4DPS10MgV1PMhxAw==}
+  '@oxlint-tsgolint/darwin-x64@7.1.2000':
+    resolution: {integrity: sha512-58476Lr32QKcKsp1RfkpGaph+O0j71U6N4eyyzc+KaaZmIE5sXIoxbXvSPAACwzbGCiTop8BMWB0rLGUNruQZQ==}
     cpu: [x64]
     os: [darwin]
 
-  '@oxlint-tsgolint/linux-arm64@7.0.2009':
-    resolution: {integrity: sha512-8rKl7j0naU4pIU7+N5hk3S6TLqQLP46LLnNcj5x5P2eDEjL8CpBsWMmuEB/NdYKV3R8CQ/RZuO8dr8TXXvvLmg==}
+  '@oxlint-tsgolint/linux-arm64@7.1.2000':
+    resolution: {integrity: sha512-JD1BQfmd3ENjR941i+C++xlpESnqh8XbIG1xODNrFapvuoH7ve4RR0xd07S5msWEiVZ9Y+mFtpGqxDhxWlky5A==}
     cpu: [arm64]
     os: [linux]
 
-  '@oxlint-tsgolint/linux-x64@7.0.2009':
-    resolution: {integrity: sha512-VHD84yifxfJuaDq51SHWxqBfZ7h2JJ1HCvk8nKTOBtWmkFeBBLgh29gHdHrZVitR39FO07mdSatne6VUyCATfQ==}
+  '@oxlint-tsgolint/linux-x64@7.1.2000':
+    resolution: {integrity: sha512-9UkgNpSSmm4QxRWagynzpqqpsECyG7o2JzyR6185rXmaOZgDIRr4/TIM9s2K1mcmWut4YWJso/fnQibK1XHQKw==}
     cpu: [x64]
     os: [linux]
 
-  '@oxlint-tsgolint/win32-arm64@7.0.2009':
-    resolution: {integrity: sha512-2P7oJtofm6NJZ62TaEB89sexWDom0kpExL6ILBKN+F1Vwwrog1vrobeNQqCBwMSZw0kN0Uvfb711xUVidLqv0Q==}
+  '@oxlint-tsgolint/win32-arm64@7.1.2000':
+    resolution: {integrity: sha512-H/lFX0I2LQCD1iZpiaInQb6PYwKa/Lk3S5BooIsKXPoSPXKMrFR1C5skVmkuuM9IHRTpQQoFuYFaUzhW2a/2RQ==}
     cpu: [arm64]
     os: [win32]
 
-  '@oxlint-tsgolint/win32-x64@7.0.2009':
-    resolution: {integrity: sha512-DoJefH72ocXA2URCd07or65X0bR0UV1nTaJd6zFL6g3rHW3t4Ob/hsvRFRAPT4N/ufrfGXkcXxOEWUTsh6U5yg==}
+  '@oxlint-tsgolint/win32-x64@7.1.2000':
+    resolution: {integrity: sha512-r2LT/VkIZfahOqWRxQUg1/Lfx0qtGDE4Ea05GaXSIcNuBOBgTVNeRd7c1agiUOLE5ej3sVMdL6jbbaIu503CLw==}
     cpu: [x64]
     os: [win32]
 
-  '@oxlint/binding-android-arm-eabi@1.97.0':
-    resolution: {integrity: sha512-5uklqjkask/3kyCF7I3rVFm2BcjaytqwDIjGRU1uuW3FrpC5/xrXcY5hsrT8fIfr4IihBU2JBUkVn3fGFDtSTg==}
+  '@oxlint/binding-android-arm-eabi@1.99.0':
+    resolution: {integrity: sha512-eUYXRcx2R1OH1psDqbeWpnxuMtLEbzUxG3eYCdvXy3hXwh/AyWGvtjrb2jYIgbYIt2L2MbLfx5kZgH4RBgVb1w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
 
-  '@oxlint/binding-android-arm64@1.97.0':
-    resolution: {integrity: sha512-ZAZk0N8smiFe/ka4JSevY+vLDMnfXktX1oPZEzQIlZf984QENwz21DXP3KJldmL9T2XSDPNsjaEuaEBt2hyYzA==}
+  '@oxlint/binding-android-arm64@1.99.0':
+    resolution: {integrity: sha512-77CDZT1v8jmXOf+SOhoMsOc4IJ/CXP1IrfcR3YcfDsc89tZSgsOAQM8QZ91gYvv2og8EWQiL94/wEd/qSFn/DQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
 
-  '@oxlint/binding-darwin-arm64@1.97.0':
-    resolution: {integrity: sha512-xXbITaaMA8H5q7TqGbPRrg1Jm03s2ziLfE5MV6QjGe2UYNxy5tn1zpfvoQmFl5qwHhK4t5jCYvOgaDFwHEwc9w==}
+  '@oxlint/binding-darwin-arm64@1.99.0':
+    resolution: {integrity: sha512-nuVgl3QwGbQjRD10A776x0HVtJC7YlMQZO63IoGeCmKsxshb+hszANQBiVUUfzlV0wWewSyZGpor206uJziVHA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@oxlint/binding-darwin-x64@1.97.0':
-    resolution: {integrity: sha512-LEdjrqh78mX/uttsYCxPJ7hx5HttHuCWs5RIFlEdhChiP/ypH5ICJbF23EoMZ12Iz58qMnKk298/X9xwOP0lTw==}
+  '@oxlint/binding-darwin-x64@1.99.0':
+    resolution: {integrity: sha512-WK6qI/ZCuTEqIVkTgECbBDTxyCykz4WyglGa6AOMwiT17mIxDBTXIZ6B6XyXKj/704bpfPX5HNNIl9EnZqVdEQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@oxlint/binding-freebsd-x64@1.97.0':
-    resolution: {integrity: sha512-cpoTw5SfarPBNqHo5fC/b1bF0uouSUNzoKXLilD8DEs+/B+5sbyWlRdA66dRyLodXHs41OW02QEw+g7XctAshQ==}
+  '@oxlint/binding-freebsd-x64@1.99.0':
+    resolution: {integrity: sha512-mx75aJt/+Evs9vTdZvor+HYp+QS3mtIayqIdk7VggnMmrA0phY4nVLWZTyLeBaI74Eilu3M7lhcpkcK9sWkfkQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
 
-  '@oxlint/binding-linux-arm-gnueabihf@1.97.0':
-    resolution: {integrity: sha512-hG7V+JCk4n30FvNNsSMd7ROM6Tx66+zuOg/2Ip1loFuVbpWEhGQQK7ZdDFixpJhHPUIsdyJfqzZ1L28xC6eV1w==}
+  '@oxlint/binding-linux-arm-gnueabihf@1.99.0':
+    resolution: {integrity: sha512-ew5iY1dYG90Q/EmfiKkFmgH5C/R7HmSz0EyvoqLjLx/o3wSib8ChSsA3Zhz49SibbNHi29YglD9fHQC0pIWNLg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxlint/binding-linux-arm-musleabihf@1.97.0':
-    resolution: {integrity: sha512-xjc8QwvOeogva6+7lNXlJW5OzQfFRG7dhnzDOMehHSoIABO5MUF9resXDwKBKX4ySJSkvCTZXnI9HUc9fNYQPQ==}
+  '@oxlint/binding-linux-arm-musleabihf@1.99.0':
+    resolution: {integrity: sha512-3iTNduu8sV5V128OcI0Gy8Sn/nwcgyd9H3QbBOqd9t6Wqk5BHzUxRVj/9V87bzoE9qkTtrmVe0JpPznj5sCOBQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@oxlint/binding-linux-arm64-gnu@1.97.0':
-    resolution: {integrity: sha512-Q6GnE7snPVS2fbJu7/CBpERM6kjPiWGoxhFeSGf8g3vBUEmrSmZ4nwG5inju0LTMpZTLN0djNlMFoAwob9hmMg==}
+  '@oxlint/binding-linux-arm64-gnu@1.99.0':
+    resolution: {integrity: sha512-esHgJhagJBzHEqBS1H6Grg4TZrZ79TWxHG+Y66Sn45qsR4R0srjkzHwbdKwaQQ3qr/fn97/t3cKzVlb6hqdsrQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
 
-  '@oxlint/binding-linux-arm64-musl@1.97.0':
-    resolution: {integrity: sha512-gh8KZuFl+EhQ91k9mjom6fUXrr7zBw6XSf/CNLSCiHSTUUkPbnTYHOU7FxFYmdMWOi7ZjT4N9qBDIYQr2UpigA==}
+  '@oxlint/binding-linux-arm64-musl@1.99.0':
+    resolution: {integrity: sha512-7ZjEgwhdeHoPHWxbbvxxq8DA8FBnopTXaYuFBOjJ808jageID0aYy3mX+cIr1YumQ46hrq4rePsxF7IXb8V7VQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
 
-  '@oxlint/binding-linux-ppc64-gnu@1.97.0':
-    resolution: {integrity: sha512-55HK67esIoxOqIGqDJSAUUxLG3hgNsBiCJG8twNU0DVfTvis3EpQ93pR8ooZ5JCN24J22ln21n9sAfnQ/G4Rvw==}
+  '@oxlint/binding-linux-ppc64-gnu@1.99.0':
+    resolution: {integrity: sha512-/zSSwhSZrCvIN3nD8Xd7bpfjVmbScZNyhzN1ncmBViZcdYmEYHbDZ8ZLfyOKvHxyb8ciH2kNbIf95JI7HmNv7Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
 
-  '@oxlint/binding-linux-riscv64-gnu@1.97.0':
-    resolution: {integrity: sha512-gdMxVJVH8gXa+mhNT9SKodIkdaebCyICXGmhQ5N6Cpxu58p7i/yixjWPc/PyNub90+m8sX8XaM26BwQ1FtQU6w==}
+  '@oxlint/binding-linux-riscv64-gnu@1.99.0':
+    resolution: {integrity: sha512-7GpJ+jrOTtSktyr5qoBquLfaWydBhVHi2RAK5t87BHWrRki1eQB2lirBcC2MdiWy2ydWm03vzhbV8v2Zhh14Fw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
 
-  '@oxlint/binding-linux-riscv64-musl@1.97.0':
-    resolution: {integrity: sha512-KaARgePY7ZlgqRkenkDH1wL0M6dkKY5UjBwjquq9600HNso0OHwjD6KoDzdAyovmFutuUUJnHbzQ/rxHcLVCUA==}
+  '@oxlint/binding-linux-riscv64-musl@1.99.0':
+    resolution: {integrity: sha512-sG2paVBWEeI4eU1Ev1GYxeSXpgzh4QmJe9pP/ISjwj7E8ZvTfoRC8G3McE6oaQjMFM8NXZw3cdub0ptsqWCu4w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [riscv64]
     os: [linux]
 
-  '@oxlint/binding-linux-s390x-gnu@1.97.0':
-    resolution: {integrity: sha512-faPvpB+4Vv3n7jEO4++tiNLLNle3Z0toI/d8R69W0FC3R20+IRGI+jzuAh79ufscVYgr9rMxQGWrhzEtBXTZqA==}
+  '@oxlint/binding-linux-s390x-gnu@1.99.0':
+    resolution: {integrity: sha512-ibUY1uWl/xEUQug1GOJj74ML3cYtKqWPg3Jqf8ev/10eTXVZHdI9FuUhU06KUe64kv32+ZTx694N8sbcTQAOnQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
 
-  '@oxlint/binding-linux-x64-gnu@1.97.0':
-    resolution: {integrity: sha512-yVeOyVdjI0ZeV2mdbvm9SacPCN587uUaO+wNOyGiFHddobnalsW3G2RS3k6rf1BAlhiptb4UgEAywkdz9PuY6Q==}
+  '@oxlint/binding-linux-x64-gnu@1.99.0':
+    resolution: {integrity: sha512-tSnRsPhvbpqkMc8fi9O85iQ2xZCqbhEruVs9yuXAASCeZUrzBImuDvqAR8AEDImdynDZlEQu0u0AAgJk0ADnnQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
 
-  '@oxlint/binding-linux-x64-musl@1.97.0':
-    resolution: {integrity: sha512-Xdur5WpNWCjVI4S2euHLbvVSOPtHk0sZ3ubZ8Zlolf0MUCtSfxy2PDsicsxjc4CYAHLWHj1lI2JKkfnkCgXp0A==}
+  '@oxlint/binding-linux-x64-musl@1.99.0':
+    resolution: {integrity: sha512-ZRl+BFUVYt5g/8H/QxWiqyGTr0o8Kty8N/qQZWHDBi3FSAessR0ODjC5H1c0KG/0MyXAuW/n7ROfyf0Kgm6vtQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
 
-  '@oxlint/binding-openharmony-arm64@1.97.0':
-    resolution: {integrity: sha512-dr3nwWEc/o3TstMD2alL2x7uB6N6O0G0QC0jHQdtZGl5uJZuwbg82pknODdUi7ofCdJiEaSrzf5D2p5T20CV1Q==}
+  '@oxlint/binding-openharmony-arm64@1.99.0':
+    resolution: {integrity: sha512-GOfzotcGHUOHdd9FQTts6qsO7jl7iQFCbly7rvbG6b98g+dz9Kaaec225B3dBEpfd1OLsLgMxUYlhdCDr6hscQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
 
-  '@oxlint/binding-win32-arm64-msvc@1.97.0':
-    resolution: {integrity: sha512-oBXszqxltt5PGb0DJVfOEfA+f2f7+0Vur4NRy4QWywyLRz/B6vUAx/kQr51GcjbIVS8pk+E9SqUMj44LJvz4Lw==}
+  '@oxlint/binding-win32-arm64-msvc@1.99.0':
+    resolution: {integrity: sha512-e0QK2h+xPRjbxvImMiSJ8cO7easvtr+34hSyzWh1llhvS9g5RtwoZ8zKC8tP3iqSwiataUqy0dVN6o/3ViA12g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@oxlint/binding-win32-ia32-msvc@1.97.0':
-    resolution: {integrity: sha512-uSAHZTXDi9/PWAdXmzcChAb+3LzJmj3PVAH5BS5atfAbPl5aElUHPoSUVppNi43uhDZnfDuM4klF0aZ2RBX65A==}
+  '@oxlint/binding-win32-ia32-msvc@1.99.0':
+    resolution: {integrity: sha512-LyN3w9BtJrkggacsffwNXLJKvx+ydveygD0hF4A/XbTnyvHBTY6NU8499rjhI3hCJjgbgDpcCVNx0vFY8i6paw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ia32]
     os: [win32]
 
-  '@oxlint/binding-win32-x64-msvc@1.97.0':
-    resolution: {integrity: sha512-zLJxu29XS+qosbfcKiwCap8tuHmSpGAWY3HYKSg60rd4xaEOucVqqlJaU6Ee60zPivahQGOHrfKxro5n5p59ww==}
+  '@oxlint/binding-win32-x64-msvc@1.99.0':
+    resolution: {integrity: sha512-HS6hOYbN2zJIM2mPND4V4Tnj+vx1FBLhdo/zZQh9+RHRvZ4WfMgVVfP4V4xF5Yj51aAs9HI3eFIjbf4ssaMfJQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -899,8 +899,8 @@ packages:
     cpu: [arm]
     os: [android]
 
-  '@rollup/rollup-android-arm-eabi@4.70.2':
-    resolution: {integrity: sha512-t2ZuK7AkeKqvSJFy2O48RnHVSCap7dx8B6F4WX31qNixIzjA5W/6y8biD/TYzQIUS1RGXULS9aN/QTladNYvBg==}
+  '@rollup/rollup-android-arm-eabi@4.71.1':
+    resolution: {integrity: sha512-fjrqCsxCK3mDnavo+hryrEbNpQFq2OzxPdYRPbJMnZ6462VKyv2Y+z8fWh/CZq+ET/vFmluDCRn8qkxt3ZpPUQ==}
     cpu: [arm]
     os: [android]
 
@@ -909,13 +909,13 @@ packages:
     cpu: [arm64]
     os: [android]
 
-  '@rollup/rollup-android-arm64@4.70.2':
-    resolution: {integrity: sha512-jP0PcyRFimL5Nk7IUIfskwJUUTA27laEKbt354EEfr9kekXYK+0UbNdwlBDiyGjiU/ZGZ15ojlfnWxGwdko6DQ==}
+  '@rollup/rollup-android-arm64@4.71.1':
+    resolution: {integrity: sha512-iKhyIycmVFTY0brmT7Ht/LzO4yUQQdKowWI7CXpjGXX4RmD7NpifO158LbEneDuOKVnjXCxbBahuNV/CG+oAdg==}
     cpu: [arm64]
     os: [android]
 
-  '@rollup/rollup-android-x64@4.70.2':
-    resolution: {integrity: sha512-oRZrsnMrE5a0kiXKpuPkHdRfyh+w/3hskWqBqkNeMHzfl8nclIro65G8qPaeOC/wAY6m7XyY05KqKB5jqVEM9g==}
+  '@rollup/rollup-android-x64@4.71.1':
+    resolution: {integrity: sha512-73+KsBIRg5Q7C8G88LV4kyj5ZNKBa7iUim2/GwcsH3rCUIlDQSORU9DfPvjx2NZhVB1fQBoTxrVOUigS3jcjiQ==}
     cpu: [x64]
     os: [android]
 
@@ -924,8 +924,8 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
-  '@rollup/rollup-darwin-arm64@4.70.2':
-    resolution: {integrity: sha512-SSb71kxLAJB3Vn7Va5DMkviXTWlUbpHIyzC3LsEbogNpmfPTXQ1REyUWvBVDi39R5Qic0OuVvGnJolvFDkTEgw==}
+  '@rollup/rollup-darwin-arm64@4.71.1':
+    resolution: {integrity: sha512-FHyAoBKingANmbD/b0Wjq9MxK4oy3x2j/0ewMthgyG06A44gb7h+BZIVw34hmSvlJdmjxYUWgHfqYSSzw6fqRQ==}
     cpu: [arm64]
     os: [darwin]
 
@@ -934,8 +934,8 @@ packages:
     cpu: [x64]
     os: [darwin]
 
-  '@rollup/rollup-darwin-x64@4.70.2':
-    resolution: {integrity: sha512-rMqxfwXSb40YaUaK4hdLjHqueQ2l318ZZiqkpLF34jsLVEsFtEvqxaQd9FLIEQOn5tXbJq4stCHlIzwIectQGA==}
+  '@rollup/rollup-darwin-x64@4.71.1':
+    resolution: {integrity: sha512-wliuy7lnWh/x108qibnsa/5uRLKSFUhglV9AKMl8yHCzTpINbj95QjfJXSzsWhrTQQj8mA82lBRukQazRxv3mA==}
     cpu: [x64]
     os: [darwin]
 
@@ -944,8 +944,8 @@ packages:
     cpu: [arm64]
     os: [freebsd]
 
-  '@rollup/rollup-freebsd-arm64@4.70.2':
-    resolution: {integrity: sha512-k0cnYvbz44PjXrw14S1+4Q6qaEkYVo3XA6udL/OEh20g4lYA36E7KHeuOz4BNocfXgoj6Bj4tfTQ2xjBcN9d3w==}
+  '@rollup/rollup-freebsd-arm64@4.71.1':
+    resolution: {integrity: sha512-/xJZcBAzP+H60LJ4OjZDvsGUoPsDvGgLsabetXTxyiE7uyPSFEM58A0wCQVIWCBL3093xqQ3WQ+m0tVl4PvdrA==}
     cpu: [arm64]
     os: [freebsd]
 
@@ -954,8 +954,8 @@ packages:
     cpu: [x64]
     os: [freebsd]
 
-  '@rollup/rollup-freebsd-x64@4.70.2':
-    resolution: {integrity: sha512-F+yoIX6eYyAaNVq36UxCsl8U836xPPUKhtWzkMRVn6NJ3S0ayjoLk6/ulHt+tcLHnTTjjq6N41Cct/Xjt4OR3w==}
+  '@rollup/rollup-freebsd-x64@4.71.1':
+    resolution: {integrity: sha512-NteDe2ZJQTNr9zGYnHn/RleLshjjlMp0/aaz9T7PTAl3KnDRx42iSXWqRZrDwJds05y9W3XnaqDii8sox/GAVQ==}
     cpu: [x64]
     os: [freebsd]
 
@@ -964,8 +964,8 @@ packages:
     cpu: [arm]
     os: [linux]
 
-  '@rollup/rollup-linux-arm-gnueabihf@4.70.2':
-    resolution: {integrity: sha512-bNdH6+RTsUWe/VvRyllqLPaCR4yTe9IDRGRCghmOG+DU6AB8GoDmKzXk1ubX7mflMg+RrJac4lEfo2jtESvO6Q==}
+  '@rollup/rollup-linux-arm-gnueabihf@4.71.1':
+    resolution: {integrity: sha512-b3Ac6ceH7MONNLygO0hFACEfm+t4hfquu3Qo9i+Bq34l0Gg1zffBdcut639wx4UhISLnzr+wAN3BmmsWSJcYXw==}
     cpu: [arm]
     os: [linux]
 
@@ -974,8 +974,8 @@ packages:
     cpu: [arm]
     os: [linux]
 
-  '@rollup/rollup-linux-arm-musleabihf@4.70.2':
-    resolution: {integrity: sha512-8/i0QBmJPpo7ra6G+qrT1wonA6VOwlSLrco6omUAkO/t7h26KBt+QY8EJ+rkjl3abZXv+VepFFlDpIMPQpOz4w==}
+  '@rollup/rollup-linux-arm-musleabihf@4.71.1':
+    resolution: {integrity: sha512-ehe7bdOI3lF+t0A1MBfKmfJeB1MsA/+iu7NIGwijFRxfXHD018sfnpTSczhlejfeD5gor40jmgxveBdoaXxL4w==}
     cpu: [arm]
     os: [linux]
 
@@ -984,8 +984,8 @@ packages:
     cpu: [arm64]
     os: [linux]
 
-  '@rollup/rollup-linux-arm64-gnu@4.70.2':
-    resolution: {integrity: sha512-7N0oODcfehRXWASTezdL9XyuhWW5i1r8oLXF35NjzZQ6ZN5ibLl6LhXXdWBp7c+HjHk/NX8I2KBNYeNC6CbN1g==}
+  '@rollup/rollup-linux-arm64-gnu@4.71.1':
+    resolution: {integrity: sha512-6Iwen4xKerrzWHUwwyxIERx8YiPce3KXD0buLNrhyx+ErEFBXS7B/c3sMA5q6C2LBy+Qh3G7SgN7wbWgN5QiOQ==}
     cpu: [arm64]
     os: [linux]
 
@@ -994,8 +994,8 @@ packages:
     cpu: [arm64]
     os: [linux]
 
-  '@rollup/rollup-linux-arm64-musl@4.70.2':
-    resolution: {integrity: sha512-Et8LnMUk04f8yTmr/KRFb0oLdvXGWdgvX9Q5irj9DjSfTYskxNKL4pGGFyjixvEwliGfa9xV+MwLTnBLZWIYLA==}
+  '@rollup/rollup-linux-arm64-musl@4.71.1':
+    resolution: {integrity: sha512-NA+pAfbiFwYlME7qE/BHKWht7/y3wCxpkwSmiJ5OW2+Ofux2hY0smWbSye42Dby8CggXHIDzghUfcI3cvjtSbg==}
     cpu: [arm64]
     os: [linux]
 
@@ -1004,8 +1004,8 @@ packages:
     cpu: [loong64]
     os: [linux]
 
-  '@rollup/rollup-linux-loong64-gnu@4.70.2':
-    resolution: {integrity: sha512-lX8bDV1bXTnlcPfH8pNFsUQA1Tvv2I3tT4955LIfbeGOULC94YghMRX0QOggCLsMih/CrJ9iGX48GTHCdbGJTA==}
+  '@rollup/rollup-linux-loong64-gnu@4.71.1':
+    resolution: {integrity: sha512-uJxkfNn9TprNzxdvn1E/0oaYzpAkeu9EfIGK6wsAiZj13Xc0neV3/pyBfGkXfF/Ay+le7qBjfhSMVk/V15X9Xw==}
     cpu: [loong64]
     os: [linux]
 
@@ -1014,8 +1014,8 @@ packages:
     cpu: [loong64]
     os: [linux]
 
-  '@rollup/rollup-linux-loong64-musl@4.70.2':
-    resolution: {integrity: sha512-c6LMfmO1YWzVUH7UYVuvDlwHwTa6viSp8oANofp/Dj/0/5r4qwGpoBMeIA8+aM3tKkigCHSj8VXud8LiLwfEdA==}
+  '@rollup/rollup-linux-loong64-musl@4.71.1':
+    resolution: {integrity: sha512-Tzs+MKtKCwKcHLw1Sd3iRJxK3Lb2dqjbkhA2BPvTjph/UvRBhUwqOjo3hzLxT7j2gh87f1G72JGP0kD6x4KH6w==}
     cpu: [loong64]
     os: [linux]
 
@@ -1024,8 +1024,8 @@ packages:
     cpu: [ppc64]
     os: [linux]
 
-  '@rollup/rollup-linux-ppc64-gnu@4.70.2':
-    resolution: {integrity: sha512-hJplgP3RF5eHYL7KiXfbWifJLkKps6Pu520lW8BzAtXlbzjf0IieSwOeF6ox9vrvJNfmwLoWcoc3rOTgKvT+qA==}
+  '@rollup/rollup-linux-ppc64-gnu@4.71.1':
+    resolution: {integrity: sha512-b8RrQWKF917qd6tiViqEiIJcEEKHKEoHhaErAwgCdyifYRmAZLG/FWyYGyTas0h6Q1lrU1OuSXqQLL1AzY544g==}
     cpu: [ppc64]
     os: [linux]
 
@@ -1034,8 +1034,8 @@ packages:
     cpu: [ppc64]
     os: [linux]
 
-  '@rollup/rollup-linux-ppc64-musl@4.70.2':
-    resolution: {integrity: sha512-DRilJxV94TEQrSQffjjlW/KlgTjkQULqAp2cxhqgXgfm7Mhzy6KpKIsDMLBkKscbvFo/PQH5TUsSZqlPna478g==}
+  '@rollup/rollup-linux-ppc64-musl@4.71.1':
+    resolution: {integrity: sha512-VVndaQZhb1ZSOuh/GeHqyRVJJ+ThYkLfY+drKgOuN6cMo1HTBcbLp5o5QiOXcIA87OpcHqqSLJjhOwKXaDSPVw==}
     cpu: [ppc64]
     os: [linux]
 
@@ -1044,8 +1044,8 @@ packages:
     cpu: [riscv64]
     os: [linux]
 
-  '@rollup/rollup-linux-riscv64-gnu@4.70.2':
-    resolution: {integrity: sha512-x/Ue14TIOJmUvggQ+feDEqqgl/8ZW6gxyu7O4SU8hepVTQxdOzDh2ZQ5UVPtnKW7V1I9ht2Wkj8byq9r6rOmZw==}
+  '@rollup/rollup-linux-riscv64-gnu@4.71.1':
+    resolution: {integrity: sha512-LehnrnI6x2L3afZPZltECU5TBDLR8SDqJ9HcgC2C9dsdDUZsaQUhcMiihSt0c13NLSmhStgA7ENT/jn1nMG8Kw==}
     cpu: [riscv64]
     os: [linux]
 
@@ -1054,8 +1054,8 @@ packages:
     cpu: [riscv64]
     os: [linux]
 
-  '@rollup/rollup-linux-riscv64-musl@4.70.2':
-    resolution: {integrity: sha512-3Taz86JM+x34Zf+BJuPHRwMYLJCjaGDlF3gJ9LbX0xnkccKnEyKXbdqkBED77ycb+PRzJ+S69dupqXafjA6ofg==}
+  '@rollup/rollup-linux-riscv64-musl@4.71.1':
+    resolution: {integrity: sha512-20fj2AMKQkY20lD4aS12UndiHHAoruJLRPzeGWAOjXWC7OAMNpXkC3Q1bX9vc2KaoHY7z9URHY0lahp5PEGBTg==}
     cpu: [riscv64]
     os: [linux]
 
@@ -1064,8 +1064,8 @@ packages:
     cpu: [s390x]
     os: [linux]
 
-  '@rollup/rollup-linux-s390x-gnu@4.70.2':
-    resolution: {integrity: sha512-da6V4yX6vkGnOc+WoXzUeM4iRegANMay6avayeqbJpollnFjtZP7B5yJ5t1uf8XOW92dy123qY2p+HSqIN9qYA==}
+  '@rollup/rollup-linux-s390x-gnu@4.71.1':
+    resolution: {integrity: sha512-HyuWTKxamkXkIsl3tubGd+lrxr3popiJ3v96hYBCHLPTbwGymjVD4d/TC5I6K61R9nxX74L92heFu0lub0s6uA==}
     cpu: [s390x]
     os: [linux]
 
@@ -1074,8 +1074,8 @@ packages:
     cpu: [x64]
     os: [linux]
 
-  '@rollup/rollup-linux-x64-gnu@4.70.2':
-    resolution: {integrity: sha512-CSinGpzV571qR8QVGzfWCcI2HTuy6iIA/xyJslHbaG10Cv4nD7aGklxLwJNozEmE6kxe2zPsKp1MC2HTW73meA==}
+  '@rollup/rollup-linux-x64-gnu@4.71.1':
+    resolution: {integrity: sha512-fY3Xg/5OXMbBVGsVkXfHE5qrVeKOFX02+VXhrU0mYXO2583c4cXYaXYpFLuhNFmuXt2xjff074Vwptb3SrojVg==}
     cpu: [x64]
     os: [linux]
 
@@ -1084,8 +1084,8 @@ packages:
     cpu: [x64]
     os: [linux]
 
-  '@rollup/rollup-linux-x64-musl@4.70.2':
-    resolution: {integrity: sha512-uhtiRvJqcPLps5d/TvZYrABzf4ZRmJf3iTxy5cvTK1PtoQpGQ6EWiYobTEDm1eeCV9JkUbw/aP4hnH1fgbQDMA==}
+  '@rollup/rollup-linux-x64-musl@4.71.1':
+    resolution: {integrity: sha512-XnU6zgMUGg/Wz17ByU7nvBv2ZZ+ckf4dbjlNHf6VoQGOq/B3/w27KOCE9tAHNdnmV79YnfNpxQc1f8bq34k3Ow==}
     cpu: [x64]
     os: [linux]
 
@@ -1094,8 +1094,8 @@ packages:
     cpu: [x64]
     os: [openbsd]
 
-  '@rollup/rollup-openbsd-x64@4.70.2':
-    resolution: {integrity: sha512-Bza72d37IuR+udHsNpFsWkKbN5p1/31F7+TGNs5hTaEs1WUMz/eqiOqE1biRbN3UI6aFwTlEhzimm1zBPbV/1Q==}
+  '@rollup/rollup-openbsd-x64@4.71.1':
+    resolution: {integrity: sha512-zXNu7ZFZpjvGblDH2urAm9Ued6wgY7lULgJ6iQQXljIuT96MkR7aouORtKhq873VWoNwzEMfIA3l2aD9fKSJPQ==}
     cpu: [x64]
     os: [openbsd]
 
@@ -1104,8 +1104,8 @@ packages:
     cpu: [arm64]
     os: [openharmony]
 
-  '@rollup/rollup-openharmony-arm64@4.70.2':
-    resolution: {integrity: sha512-GvguwhdgW8jvTalttw70lDBA9Jtv3QFtx0jwuXVBVE9OlWYsF11ZruXzt0+3sGvYvoO6+cpHUyf3NuZrQOMw2w==}
+  '@rollup/rollup-openharmony-arm64@4.71.1':
+    resolution: {integrity: sha512-qOCv9tnXy1SMLkojF1h4hLTZB02CorS3mKzN+a7/q5g7iqZBdVTXzlDk/6yPzvJdaMmamRGLnc+O5kx9ulmcPQ==}
     cpu: [arm64]
     os: [openharmony]
 
@@ -1114,8 +1114,8 @@ packages:
     cpu: [arm64]
     os: [win32]
 
-  '@rollup/rollup-win32-arm64-msvc@4.70.2':
-    resolution: {integrity: sha512-TtDhsLymrOifQgi/U36WI2R0wJp9/HghVfOu8C/OV8VB3Ovx3vhZ3DkZjk+oSzI7e43tO17TMyAFfHiQaBpWHg==}
+  '@rollup/rollup-win32-arm64-msvc@4.71.1':
+    resolution: {integrity: sha512-VDXSfAHbFtFCVAUSxktlj5fjQEjoEfyp4+waR1t/AGV71hJrm/EFT2q2GwExhS7MZ7nFljMPZnld/WBTKBXePQ==}
     cpu: [arm64]
     os: [win32]
 
@@ -1124,8 +1124,8 @@ packages:
     cpu: [ia32]
     os: [win32]
 
-  '@rollup/rollup-win32-ia32-msvc@4.70.2':
-    resolution: {integrity: sha512-ZAAaW6BzCpQsd40K9e3cxkIpFlg/3wu55CY4RKyzeDz59ZyWO/oLfkS93H6Bsu93EBIc5a4cz6GE6stoAYf4gQ==}
+  '@rollup/rollup-win32-ia32-msvc@4.71.1':
+    resolution: {integrity: sha512-auU34+gvKT+xKM3Z82q3wpBgQwVsD+XGKt7A66tuLZ126vcmrEDHEKK8ml3OOTGai9bnuqcg8z2jngv9e9nSHw==}
     cpu: [ia32]
     os: [win32]
 
@@ -1134,8 +1134,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rollup/rollup-win32-x64-gnu@4.70.2':
-    resolution: {integrity: sha512-HkIOZn435tTnyQBjlXojU32zLcbX+AWOag/t0qezkcOgoSuh5MH3R0dZha1wp9TSFizyq4L2lPij/BlUvaDz9A==}
+  '@rollup/rollup-win32-x64-gnu@4.71.1':
+    resolution: {integrity: sha512-1/uH2o6WnCEvlNDy58H1bxR6MCFECfBxKPTenBgnVoG5EhC15xjsRYiDri+lnZXdxLMNJ2pSEDH85tML5S9WAA==}
     cpu: [x64]
     os: [win32]
 
@@ -1144,8 +1144,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rollup/rollup-win32-x64-msvc@4.70.2':
-    resolution: {integrity: sha512-X7FT0rNtt+BsMBV4A3pIK2TRbyfS1LwslTz0qw7cThJ4FUQntijz4DdMpFHE+Xf3bs+L+v1wofO59bSFCNDvHA==}
+  '@rollup/rollup-win32-x64-msvc@4.71.1':
+    resolution: {integrity: sha512-YYcodNoko0rmfbnCZIy5m9TXIHNy1c5AxtQBANLZqvUQCVY5EmV4rZNQes15IIk/xJg9ISV0FVie4IzdWTOe8Q==}
     cpu: [x64]
     os: [win32]
 
@@ -1175,8 +1175,8 @@ packages:
     peerDependencies:
       '@solana/kit': ^8.6.0
 
-  '@solana-program/token@0.18.0':
-    resolution: {integrity: sha512-YNN13I4BxBnGPGk0NzP/LLQMCmJVdunbtgqjl7/Gfp1fDXQrKXh9df8xu+2ayNdvjGJYC4c9D5vZpVetHdyJaQ==}
+  '@solana-program/token@0.19.0':
+    resolution: {integrity: sha512-qvFbdMUNkMZCrb0h54Tsyz5BapmUq6KiGJXfUbaZA/FNhjKxwtwulFd/56jBJCGRAOJzDOxth8ZvvDW23Xfpjg==}
     peerDependencies:
       '@solana/kit': ^8.6.0
 
@@ -1198,8 +1198,26 @@ packages:
       typescript:
         optional: true
 
+  '@solana/addresses@8.7.0':
+    resolution: {integrity: sha512-GLa7LQbMWyBB1FQkG3B6t/6Mq/h1J2FTwgI2Ny60hjpvhH+LjNqBbjpRp7CZsgZEdCakn2wlAjUdfUgB0ktmqA==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/assertions@8.6.0':
     resolution: {integrity: sha512-zQFbZoPFE3GqBw/7JyZxaH5t/Ibm7eHOmOfRI542/zz0BHWSnMkR0N5aSndPJd9creMUP+mFtX8hAr6bZ6rDBg==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@solana/assertions@8.7.0':
+    resolution: {integrity: sha512-sUVGvsSQzc71KxAzzosvsdnbz54uQR/zZygfql/KVzyvDTtWD2uIux+6ce0CeRATAbcLrEIcsDRST2R4Zcu+Jw==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       typescript: '>=5.4.0'
@@ -1216,8 +1234,26 @@ packages:
       typescript:
         optional: true
 
+  '@solana/codecs-core@8.7.0':
+    resolution: {integrity: sha512-MZTyXnCRVyBL1uTZhAXV8zyaEdLgkRqwOqpOKlPrBAXFDYfrfMQTkF1tpGsq87wGhUFVLkl/Tg3Sy8ofN8gqTA==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/codecs-data-structures@8.6.0':
     resolution: {integrity: sha512-BLwclFSLVqugUktXucjGfpUFSaX4V7payjSi6x0DDdLs6PaFfjiH3ykQPV5QRkTeOlf0xC6dOMUUntDhYzVyGw==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@solana/codecs-data-structures@8.7.0':
+    resolution: {integrity: sha512-gBc6nXVmyTWh3rFV8GhycoNX9KX/ZfQhLwGi7tsWnExhWEkwNQaH4cf7dwY1GkRz3znAJKc6Gcs1PCOxFfHojw==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       typescript: '>=5.4.0'
@@ -1234,8 +1270,29 @@ packages:
       typescript:
         optional: true
 
+  '@solana/codecs-numbers@8.7.0':
+    resolution: {integrity: sha512-4nY7Yl85WbBpSW6104Bo3H8Xi1gdfrg/293nUx3W9UffbZAoF5I7AroYtznJ1gM3B+N4/Tx9rJTHAabWKKhjgw==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/codecs-strings@8.6.0':
     resolution: {integrity: sha512-bLS/o5NdCRb9xj23zLACPjxYvDhdjvSDH4XoBAmQ1CPn3cDvVqVvAz0T41Bs/LMykhamkmpqTcWLoTOVqjTz3w==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      fastestsmallesttextencoderdecoder: ^1.0.22
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      fastestsmallesttextencoderdecoder:
+        optional: true
+      typescript:
+        optional: true
+
+  '@solana/codecs-strings@8.7.0':
+    resolution: {integrity: sha512-ItHIeisiJRAyGmnXy7pm+kbs2Xrb+3CKrY8GuZzyU/UgZskP6FMQ6rTcEh7ApY2rYbofJK992oVogCPYG9N6rg==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       fastestsmallesttextencoderdecoder: ^1.0.22
@@ -1265,6 +1322,16 @@ packages:
       typescript:
         optional: true
 
+  '@solana/errors@8.7.0':
+    resolution: {integrity: sha512-q6Rg7VqT7fQrVJ0m3/Vx1Hy8zFBzUSRovqMzpZTnX+4hztEL5jT7bRjx9FS0SGqZGBIP4WPigh7Sa5JNmRXcxg==}
+    engines: {node: '>=20.18.0'}
+    hasBin: true
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/fast-stable-stringify@8.6.0':
     resolution: {integrity: sha512-PVuzLesqjvuW1qeg0brkUtpRnQYCLS0mB7SsFu+iio+dxFzbrrHzkSYVoUBEEbjXysCq1L350Frs1+v7CEsXGQ==}
     engines: {node: '>=20.18.0'}
@@ -1283,8 +1350,26 @@ packages:
       typescript:
         optional: true
 
+  '@solana/fixed-points@8.7.0':
+    resolution: {integrity: sha512-PR4ITOAmVqNDTAEw0nRe5vlCn+EnC7SpB+64nKzycOTOfKLo+k18SI+BMxEFNbxhMCbqlwMXTUHxxMgop/X80A==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/functional@8.6.0':
     resolution: {integrity: sha512-greLf2tiMJ5oWaSdp3zkAcUF3sIG3CU1UssxoMYNHy/xywbZifKnOl5syQjKY1XdYPZZmLAWJBFYCkzVns5bxA==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@solana/functional@8.7.0':
+    resolution: {integrity: sha512-IcODqBpt9DzlM7UohIqFmcveV8LhJtjnRQU5ysBd1w8FPMyaoYN5rE+eLrMmkybTIsNkCe+3zIo/2KZP0GmQuQ==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       typescript: '>=5.4.0'
@@ -1301,6 +1386,15 @@ packages:
       typescript:
         optional: true
 
+  '@solana/instruction-plans@8.7.0':
+    resolution: {integrity: sha512-Z9HuwUHn4ZZt2U71g/9E2z7pQrnrJYdfCo+77v0037BVzbOa+N0WjNIJbwTWY5buqdwQodFSipOHYhLfydr4wA==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/instructions@8.6.0':
     resolution: {integrity: sha512-1mXhgf5XaIJir02TgkUwzNRJs8mCCRRRsW45ZwqCp66bnIxmxEy3a91twgGXvBfE6dvzzg3TNSjcfqGQ/ADBog==}
     engines: {node: '>=20.18.0'}
@@ -1310,8 +1404,26 @@ packages:
       typescript:
         optional: true
 
+  '@solana/instructions@8.7.0':
+    resolution: {integrity: sha512-YKfDygLpLLSmCxJeUr2NUsUODkFmCHZtgBQvFDjAqk5y4OSCSfoDVdfnIH3c4otT2ysTgayw2rfPT99q3ArhgA==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/keys@8.6.0':
     resolution: {integrity: sha512-vxj3zmcHfY0EqDSJR8nn7w/qQAdCG3uSyGGcIfLgf/ZhVUgVDYDUyUqrxSL5DxAs64czhSu+ufRh7B5AKwMtaQ==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@solana/keys@8.7.0':
+    resolution: {integrity: sha512-VMAtJuXosJ83WVr9gcjs/GMfiZH7nceZ9QWSZjn6WlGwrIgzy71rd2wreXL/G1n3sctA5MPetmzGqBJSkt4kwA==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       typescript: '>=5.4.0'
@@ -1337,8 +1449,26 @@ packages:
       typescript:
         optional: true
 
+  '@solana/nominal-types@8.7.0':
+    resolution: {integrity: sha512-9FhVkl+r2XsvR9uwQVDc1UNJQbpJvY7iIP43umq1XAl6MDEGzOj1qeIQshcwFACPdLxbmYAebhBkIzAXFS+ktA==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/offchain-messages@8.6.0':
     resolution: {integrity: sha512-VFic3fotmL9fIjs7Amk402CMWLeWwhNQvAF9cyZO++x42oU2FNeTe27rxfgFLYPaIHaRonlII+5pmsHQHA240Q==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@solana/offchain-messages@8.7.0':
+    resolution: {integrity: sha512-6iwmuMDbAAKCfctSZDwktea9q1sLOH8g2ambnGCfWwGThFFseGSGCnV8vw1/DJX1e0Z7BXntY8K/dyYoV6F/rw==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       typescript: '>=5.4.0'
@@ -1400,12 +1530,21 @@ packages:
       typescript:
         optional: true
 
-  '@solana/react@8.6.0':
-    resolution: {integrity: sha512-A+DKgUj0KzWF9eb0Ho6m4EanPEZAuMMypLldBRTU+rB3Yv59Vw8/be652slrAOKQ3y1jCf+AV6x+0R0pxN6jAg==}
+  '@solana/promises@8.7.0':
+    resolution: {integrity: sha512-rhiUmRV/nEoCcJwpFNr4zfv0Wwkbs1xfikKuR1nehsbr2HH4UZW97ecZLtutgg+pCKXUrRjDS8fnK+K/8Vt98Q==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@solana/react@8.7.0':
+    resolution: {integrity: sha512-uGa8+zIgzjgmf7zVNkO3FC0ZHBuIOBkKuRB3RhXhM1ZyFQslfJqiYxXDrmk/chc8iNGHSPbEPq1nywDQGGkyOA==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       '@solana/kit': ^8.6.0
-      '@tanstack/react-query': ^5.103.1
+      '@tanstack/react-query': ^5.107.1
       react: '>=18'
       swr: ^2.5.1
     peerDependenciesMeta:
@@ -1515,6 +1654,15 @@ packages:
       typescript:
         optional: true
 
+  '@solana/rpc-types@8.7.0':
+    resolution: {integrity: sha512-Yie9/KdBKGKfrbOydMxbah5ZGOe6oyC9PeRyLWq/58omHLKkod+HaWTA9POqMazVOihNNnHOc/jZD4TRntiBxA==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/rpc@8.6.0':
     resolution: {integrity: sha512-u5dg96ThDVAeklC9vtVpuYL7wRqkyolm++qYKd6yL7tPRdKZNxdGHbFHQR2qIcMQ0oVfEA9tGnQhplj+6Yt/0g==}
     engines: {node: '>=20.18.0'}
@@ -1533,8 +1681,26 @@ packages:
       typescript:
         optional: true
 
+  '@solana/signers@8.7.0':
+    resolution: {integrity: sha512-/wmNYzFQnFuilAAhVY3JJ7wnSX73h2LP7YlaebF1LJ/WKvf1Xc2NdDWPJXkzt+r4GMjFymaKGdb/a9eRFnNxnw==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/subscribable@8.6.0':
     resolution: {integrity: sha512-z6qRloUTxoI459dUV2K/HQZO1HYuP5f6NQxXxd25TtM2TDpnjOzoO3pJAlOZP3cwXGgtGk6UWmMEY1a4j0TILw==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@solana/subscribable@8.7.0':
+    resolution: {integrity: sha512-Fpap/HiKievfT2E6mFFewgyMGMy5YeC1CTPGj6Kd+6GeRFdPUKWmqKcihWKNNfRYvwaiSGWpuZJIMYZp4+wm5w==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       typescript: '>=5.4.0'
@@ -1578,6 +1744,15 @@ packages:
       typescript:
         optional: true
 
+  '@solana/transaction-messages@8.7.0':
+    resolution: {integrity: sha512-dStzJI2xjG6r9Oa1HME7Cv4UVZ/l5P51nz/ig0cAhZzsytjytzviPXzzc1of/1qwTPnby8+bC1HXBw+XliatGw==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   '@solana/transactions@8.6.0':
     resolution: {integrity: sha512-m2i0dxDtB9mGqhJd714OQpKzGFp9cQbU80kwIBFflOrHdZ2cJzZ61xjGe+vegz/WGsqPec604pUbHKXXIFkNjg==}
     engines: {node: '>=20.18.0'}
@@ -1587,8 +1762,17 @@ packages:
       typescript:
         optional: true
 
-  '@solana/wallet-account-signer@8.6.0':
-    resolution: {integrity: sha512-+uVukecBC2+jJuWk2I4nT7eaYSSmPRePfuL/fPa+VxqKiXww58QAvxp+qymttjr4uOHgsDr7zDwU2Lv4MqlxaA==}
+  '@solana/transactions@8.7.0':
+    resolution: {integrity: sha512-4S752dzLB8E7aajZgJmO9bO1hEzsUyZ1psYpLrhFZbh+m7vh8L6LVdiow8IbyWeyqyWm+rRS2BtyqFmBRtZ9Kg==}
+    engines: {node: '>=20.18.0'}
+    peerDependencies:
+      typescript: '>=5.4.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@solana/wallet-account-signer@8.7.0':
+    resolution: {integrity: sha512-RKAyxWw306ORhf5LlLfmzA9+Ol2A8pRfhLhqtEl1MUaOVLCdHujXuNr/vJULgIMP3QTUAPn5kmog7P9BDeW9HQ==}
     engines: {node: '>=20.18.0'}
     peerDependencies:
       typescript: '>=5.4.0'
@@ -1623,33 +1807,33 @@ packages:
       '@types/react-dom':
         optional: true
 
-  '@turbo/darwin-64@2.11.14':
-    resolution: {integrity: sha512-ti7YYdhZf2RemBVwDAl1fp3GfpnmSX/mT6tfMzAroFhg6r/b4fB+bTUGLCH8sHDe4Bg2uy91mM4ASsrc84NDRg==}
+  '@turbo/darwin-64@2.11.17':
+    resolution: {integrity: sha512-MpAFeWLH3DSXtT/N47Ix8LceqMuFXiPc9PBkRSu7vcx+0rUcQwzWP0SOfhxeceKxcoyT15H4LTxKb8JCwtrE8Q==}
     cpu: [x64]
     os: [darwin]
 
-  '@turbo/darwin-arm64@2.11.14':
-    resolution: {integrity: sha512-4kT3JrXkyn9DHvBmwkFJBxN1uz83cXoHl/JSlwyi2QADpVhb63Wj8ItRFNssOQcIl5siU44EL0eiXz7JIBQrng==}
+  '@turbo/darwin-arm64@2.11.17':
+    resolution: {integrity: sha512-vlLEfRblrxKhhe+V2GjogzaLK0r1KmHljcnll+ZPtfJ8Ywt9RANhey1i7P6wFgxU30My0MBW2Ud+aYiyXe0Gig==}
     cpu: [arm64]
     os: [darwin]
 
-  '@turbo/linux-64@2.11.14':
-    resolution: {integrity: sha512-AqmDeAQy8w4ABe4PQ9letFbE6OW/2VZu+O6yG9mxTPoXtc4kMR3sG6k4oJnzrt01bc7S5csVgxL80zqbp8NMOA==}
+  '@turbo/linux-64@2.11.17':
+    resolution: {integrity: sha512-5mMPoTqd0t/ysG/C8MwVzGtYvEd6D5X7TfUfLho7sgHwVkpo4qZCuK2xvkpA03dr54yVSDS0PDqdiR8eDylEaA==}
     cpu: [x64]
     os: [android, linux]
 
-  '@turbo/linux-arm64@2.11.14':
-    resolution: {integrity: sha512-iOWbqKASlqtE0hvOAgvdxZkAeC/oeZIzkGNpwjXFHZh+VpGo83PkB5e+LHY04f0/0xxOfCTD75fQ4QCKjGk6Mw==}
+  '@turbo/linux-arm64@2.11.17':
+    resolution: {integrity: sha512-Zn6KWvQHJXdhionK/dshA7AQSdu6x/vwpG2COXWJo6za3b93bHVYJnHilKbGtTuom+X1qMtmyySC2iLnKtW/Lw==}
     cpu: [arm64]
     os: [android, linux]
 
-  '@turbo/windows-64@2.11.14':
-    resolution: {integrity: sha512-Yg1b0RZLzcahJiaJKkYdPkFzZjrNBoffe+3moSXsXlHQQD5SW7hrn6xLhwtRdUCjK3wmQbaM9Dt/vKoNun2O5Q==}
+  '@turbo/windows-64@2.11.17':
+    resolution: {integrity: sha512-KMDGd+pWezbzjY8u7ThpDTUdAjMq0joj+SlfjgFCiMTf0vuQgvFE1YEd4vQydeHWYao7MZrvYIf2fJMrkA9IUw==}
     cpu: [x64]
     os: [win32]
 
-  '@turbo/windows-arm64@2.11.14':
-    resolution: {integrity: sha512-jPN+YTn5XkP7OY8Wh2qhdbF4XuBCFjIJDAwse2Vp3hHVCxGnosnKYr4bf7Mm1qECxWdeipFObb9WMhA3fvhEAA==}
+  '@turbo/windows-arm64@2.11.17':
+    resolution: {integrity: sha512-5/uqWt1QcGV9uMcIhAwVmr3iN4KiQNV6a16+MgXjl77Qqcg+guwerDfwvWoJ6vqEIz3oY6srD+NLbUWSNcGScQ==}
     cpu: [arm64]
     os: [win32]
 
@@ -1668,11 +1852,11 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@types/node@26.6.11':
-    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
-  '@types/react@19.3.3':
-    resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
+  '@types/react@19.3.4':
+    resolution: {integrity: sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA==}
 
   '@types/whatwg-mimetype@3.0.2':
     resolution: {integrity: sha512-c2AKvDT8ToxLIOUlN51gTiHXflsfIFisS4pO7pDPoKouJCESkhZnEy623gwP9laCy5lnLDAw1vAzu2vM2YLOrA==}
@@ -1680,122 +1864,128 @@ packages:
   '@types/ws@8.18.2':
     resolution: {integrity: sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w==}
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
-    resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
+  '@typescript/typescript-aix-ppc64@7.1.2':
+    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [aix]
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
-    resolution: {integrity: sha512-gowzar9MwS/aRWp6f3a4KUqzRjAZjOsmGNCM6LcTgXum+dBfgsBVMN+AgvOCCbguXyick6LJhpBszxMebJ8syA==}
+  '@typescript/typescript-android-arm64@7.1.2':
+    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
+    engines: {node: '>=16.20.0'}
+    cpu: [arm64]
+    os: [android]
+
+  '@typescript/typescript-darwin-arm64@7.1.2':
+    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@typescript/typescript-darwin-x64@7.0.2':
-    resolution: {integrity: sha512-SZ9xZInqApNlNGc9s0W1VSsktYSOe9cFqNOIqmN1Gs8SmkjKZYFt017G4VwPxASInODuAdbTW7sXiFUf893RgA==}
+  '@typescript/typescript-darwin-x64@7.1.2':
+    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
-    resolution: {integrity: sha512-W5NH4y/J0plIIS5b2xvTEkU7JFxyqdMAOgf+Ilhl0vHQXKO5dZoxd+C/jEtq56c4F3wk71RB4BMRQ2XdI+bwYQ==}
+  '@typescript/typescript-freebsd-arm64@7.1.2':
+    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [freebsd]
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
-    resolution: {integrity: sha512-UMGDx5sTpzNw3WiPebH7l90IWfJggEd+egHt/q6p7/Cm3zqoV7VxkGXt+3DxPIw8CcmvAB0j3sVVfbhX+M4Tpw==}
+  '@typescript/typescript-freebsd-x64@7.1.2':
+    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [freebsd]
 
-  '@typescript/typescript-linux-arm64@7.0.2':
-    resolution: {integrity: sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==}
+  '@typescript/typescript-linux-arm64@7.1.2':
+    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
 
-  '@typescript/typescript-linux-arm@7.0.2':
-    resolution: {integrity: sha512-gffT3xPz9sR7j/YJExkyPntrI0P2EP9XbOyWzth2/Gs0RstK+90RBcO0ncXoXy/beYll1SXw846Nf2zdnEz0QQ==}
+  '@typescript/typescript-linux-arm@7.1.2':
+    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
     engines: {node: '>=16.20.0'}
     cpu: [arm]
     os: [linux]
 
-  '@typescript/typescript-linux-loong64@7.0.2':
-    resolution: {integrity: sha512-uEHck9i8hoAzXPiYRib1O7miOnz23SxIeVl6F4LXox+qov1K35jHcEW6VHKvZI+pyvl7fZEP4MCU5LYvIq1GuQ==}
+  '@typescript/typescript-linux-loong64@7.1.2':
+    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
     engines: {node: '>=16.20.0'}
     cpu: [loong64]
     os: [linux]
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
-    resolution: {integrity: sha512-R4KvAMnE43W5Qeqb0Ly56O3mWMWIAgsMyz36DCaycd5nbg/9kzm0liw3JocfRqyJY0KPmzFjbswozXyW0DnIYA==}
+  '@typescript/typescript-linux-mips64el@7.1.2':
+    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
     engines: {node: '>=16.20.0'}
     cpu: [mips64el]
     os: [linux]
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
-    resolution: {integrity: sha512-DORx5b3sd/4S7eayxm4FQv+A7CrkUIGRaHiwI8oiHTAI1fAPWhF4J0vAlkC8biAlHSVVwxMQ3tjZ2/DVbnQiiA==}
+  '@typescript/typescript-linux-ppc64@7.1.2':
+    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
     engines: {node: '>=16.20.0'}
     cpu: [ppc64]
     os: [linux]
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
-    resolution: {integrity: sha512-wf0jqEDOjrPRnKwYRyyJDRo11KMbvMFrU+q4zqKyChODBzvlkbhNQfKvLxQCcwTpdDaXSHZTVuh0JoCrKCUMHQ==}
+  '@typescript/typescript-linux-riscv64@7.1.2':
+    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
     engines: {node: '>=16.20.0'}
     cpu: [riscv64]
     os: [linux]
 
-  '@typescript/typescript-linux-s390x@7.0.2':
-    resolution: {integrity: sha512-IkwJc3L7yhytWd/ewjyxNDfOmswCm9GWMJT/ue/dU4aZNbwZeYAetq42VyLmsmSjvoX7z74X6ZaYCtzAr0EuGw==}
+  '@typescript/typescript-linux-s390x@7.1.2':
+    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
     engines: {node: '>=16.20.0'}
     cpu: [s390x]
     os: [linux]
 
-  '@typescript/typescript-linux-x64@7.0.2':
-    resolution: {integrity: sha512-EYdf2cNg7rgCWJnxCdJ+F3V39O8ihb37eHAu1LK8oAFizgTQbPOK7zHHXbPt8rX24COqODXeI3sIf0fCXG7H/A==}
+  '@typescript/typescript-linux-x64@7.1.2':
+    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-+polYF4MF04aPpO5FTkHran9yUQDSXqy5GiSDKpsll5jy3l3+g9QLhpf39T+ePtefhXLOGrLl0QIjkQP6VnelA==}
+  '@typescript/typescript-netbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [netbsd]
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
-    resolution: {integrity: sha512-8YIT0EHM/3dq10ZOVF/A7pc/YSMtbcecct4rWtexrnSCHOPcpC2KTLXfTCR6vDpnSiY12heNb1GiN/wu+T/FyA==}
+  '@typescript/typescript-netbsd-x64@7.1.2':
+    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [netbsd]
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
-    resolution: {integrity: sha512-APT8+ClYnuYm1u9+kgGXoMj2VzWzcymwh2gNSQVySHfkRDGOTVkoWLjCmOQSaO+PoqQ57B0flRp9SA+7GnnkzQ==}
+  '@typescript/typescript-openbsd-arm64@7.1.2':
+    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [openbsd]
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
-    resolution: {integrity: sha512-yX7s+Q0Dln0Dt9tEzZsAjXXR/+ytBM7AlglaqyeMPxQszJ1JhlJdZ6jLA+IzldHtflX81em7lDao1xXu+aRRkg==}
+  '@typescript/typescript-openbsd-x64@7.1.2':
+    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [openbsd]
 
-  '@typescript/typescript-sunos-x64@7.0.2':
-    resolution: {integrity: sha512-dLJDGaLZ1D4HPQn62u1n8mBDkJREwMsAkCdkwd4Ieqw+x3TUyTsqY0YiBCtE6H6OzzgGk3iuZ3vFWRS+E8/d1g==}
+  '@typescript/typescript-sunos-x64@7.1.2':
+    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [sunos]
 
-  '@typescript/typescript-win32-arm64@7.0.2':
-    resolution: {integrity: sha512-Gyl1Vy6OsWesLzmq+EP0Fb7b4Nid5232AvcA2SFcdYreldpNtYFFofPjnt62y9hQy7VTaZp65ICJjuAQRaVcIQ==}
+  '@typescript/typescript-win32-arm64@7.1.2':
+    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@typescript/typescript-win32-x64@7.0.2':
-    resolution: {integrity: sha512-0BQ3HkAHHlKLSp1qRvf3SUhGpGsDuhB/jgFw75guyqbxJqEaS0Cw/VFO8i2nHglJUzQCRtMMR/IBAKE3ETMC4g==}
+  '@typescript/typescript-win32-x64@7.1.2':
+    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -1902,8 +2092,8 @@ packages:
     resolution: {integrity: sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==}
     engines: {node: 18 || 20 || >=22}
 
-  brace-expansion@5.0.12:
-    resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   buffer-image-size@0.6.4:
@@ -1942,6 +2132,10 @@ packages:
 
   commander@15.0.0:
     resolution: {integrity: sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg==}
+    engines: {node: '>=22.12.0'}
+
+  commander@15.1.0:
+    resolution: {integrity: sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ==}
     engines: {node: '>=22.12.0'}
 
   commander@4.1.1:
@@ -1998,8 +2192,8 @@ packages:
   fast-string-width@3.0.2:
     resolution: {integrity: sha512-gX8LrtNEI5hq8DVUfRQMbr5lpaS4nMIWV+7XEbXk2b8kiQIizgnlr12B4dA3ZEx3308ze0O4Q1R+cHts8kyUJg==}
 
-  fast-wrap-ansi@0.2.2:
-    resolution: {integrity: sha512-7F2Fl+TjRSenLqlU3UjSH0iyqopqoZIu7eZVpEirP2g1GtWa2G/ecEmBdgz31+Mxr+ELclgg6sokpSFIQiZ02Q==}
+  fast-wrap-ansi@0.2.4:
+    resolution: {integrity: sha512-JOeD2reFcbgF7Qz7OXH6wZ+BQUGGJYvMBjYl6wGJHhAe2sLahOawXXMYdoV37pGZnjp/RY5d5XFijOgO20CWMw==}
 
   fdir@6.5.0:
     resolution: {integrity: sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==}
@@ -2018,9 +2212,9 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  glob@14.0.4:
-    resolution: {integrity: sha512-mMiwNKoJZ4HAIRVJxotO6LsNRReA30gQwP9E2/p94tfLv+jygCNpKDjhhSL6OLY6LE371EZm5EAf7RpYuUqlsw==}
-    engines: {node: 18 || 20 || >=22}
+  glob@15.0.10:
+    resolution: {integrity: sha512-hl78sqljbrc9wePN2ymY7j+5MHz9cke4ts6N8mz319Iviiky46bDXhtP1mInQgxegnnF87aINzYCv+JKpPxA2Q==}
+    engines: {node: 20 || >=22}
 
   happy-dom@21.0.4:
     resolution: {integrity: sha512-tFm+GaLBgo6o0awHnvHaNoraVo27qJ+2tZEtZ+cIa08hXbeitrxAJajLI05hsUy/2/YTKcUjQYzHe5mCcraLBw==}
@@ -2056,53 +2250,49 @@ packages:
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
-  litesvm-darwin-arm64@1.6.3:
-    resolution: {integrity: sha512-O9TJS8wfyT6IF4UF3Z7KmuCpej5RUzaPhDsrB+roi7r2x2LhXrmFAqXV90NYs1N6y7aSUh5ZcZ1+PTdgAGOhBA==}
-    engines: {node: '>= 20'}
+  litesvm-darwin-arm64@1.6.4:
+    resolution: {integrity: sha512-SJVHkiPOfv4WqS1aytMICEyBUrpChauN6padBQHa1EewIKaqkPKNK2FybbVXUCFc8oVMLZvfffjJ9c4iCRu55A==}
+    engines: {node: '>= 20.18.0'}
     cpu: [arm64]
     os: [darwin]
 
-  litesvm-darwin-x64@1.6.3:
-    resolution: {integrity: sha512-fFquRX1dZVLMpTjYTRUSA6VBhBOWe8IomCJwuHDAkQhBA1roEVF+lAUf+w7xHsgr9KXJKUIHsUf+ZZK/EzWGog==}
-    engines: {node: '>= 20'}
+  litesvm-darwin-x64@1.6.4:
+    resolution: {integrity: sha512-sJv7ZFYsRoje4B8a3gFo4q7EmztWFgBF7eKByPDCbOJXoTBAANgJGQdNP9G02m0u5nDVWpHTegFT6ncmWqKxqA==}
+    engines: {node: '>= 20.18.0'}
     cpu: [x64]
     os: [darwin]
 
-  litesvm-linux-arm64-gnu@1.6.3:
-    resolution: {integrity: sha512-M4S5m6DFgxfjT2mT5cUj9tRDz9nVixvko+pYS8+ZHlZD0LGA84IDb8bkpwQEoHNjBwBod7dP7FmNnk77MuKK9g==}
-    engines: {node: '>= 20'}
+  litesvm-linux-arm64-gnu@1.6.4:
+    resolution: {integrity: sha512-NqRrirBQ7HUMeSpvg3sI6kMujBM8bE3LBRLt7X6D2CbEF1NxL11K8piWaMaipX5XCu9gI/6W4APTSJC8Wk+meQ==}
+    engines: {node: '>= 20.18.0'}
     cpu: [arm64]
     os: [linux]
 
-  litesvm-linux-arm64-musl@1.6.3:
-    resolution: {integrity: sha512-K/hm7JeOzBCL/i6jEABt26EiDkXrCba/CPMhU1KZOInENMql/iXXzcwbeRE4X0GQW1mEMPj0HRGE8yCREq9ksA==}
-    engines: {node: '>= 20'}
+  litesvm-linux-arm64-musl@1.6.4:
+    resolution: {integrity: sha512-614wP6t0aKbJa5WAfIDlS+E4RJJk4jLAI9LfK5+1tAw7R4yKxrZEhGYFcNdDSjOQM1+fL9he7ywgJ2vWrpJ8AQ==}
+    engines: {node: '>= 20.18.0'}
     cpu: [arm64]
     os: [linux]
 
-  litesvm-linux-x64-gnu@1.6.3:
-    resolution: {integrity: sha512-qrbPh9dJmMrwikC+M5Crq9dBZpjMcW2MbKCqvbZz2jR0y7qLsgKyDpr1JgwRqLw/w9+mTpn35oGb5Q6MsO/PeA==}
-    engines: {node: '>= 20'}
+  litesvm-linux-x64-gnu@1.6.4:
+    resolution: {integrity: sha512-DH7U4eUahJ9QlO5L3PUxUN12Gvpx6TsApaf2buovCbl/JIdJw+BRgdMB85fxAvxIVyJ9L3Ym0sx5NAuuHlfddw==}
+    engines: {node: '>= 20.18.0'}
     cpu: [x64]
     os: [linux]
 
-  litesvm-linux-x64-musl@1.6.3:
-    resolution: {integrity: sha512-VmwinDMqJ3qB94KO7fyv3ENbqXDp8+5jmHnyU7pai1ru5UXQrcj6c0rb3JqReE1lcvUd5vjk8rCdZpLNq4fKMQ==}
-    engines: {node: '>= 20'}
+  litesvm-linux-x64-musl@1.6.4:
+    resolution: {integrity: sha512-3VZrmb91rY2H3G5R3atNuqi9iT7CVZKVvMQ0kMsV4FMkA9kfkfoIF3xfvJhJgXhLIY08F0HEC/G56085gr5VUg==}
+    engines: {node: '>= 20.18.0'}
     cpu: [x64]
     os: [linux]
 
-  litesvm@1.6.3:
-    resolution: {integrity: sha512-dvEbRdwW4q947DAte/vaNUeVspGTlbJpuyRbGjw01jrroqbCi7XHp1FHEiBDJxrAso52JMZWJyi/CLApIiL3rQ==}
-    engines: {node: '>= 20'}
+  litesvm@1.6.4:
+    resolution: {integrity: sha512-fu6GTjtkzTf5LJVAqGbpx5qxG40fQQ+AZAxENHvLlDMQ6+X3oaKn2YfRAzppyDARBfNKJw1aE+cTyoFz9EuUIg==}
+    engines: {node: '>= 20.18.0'}
 
   load-tsconfig@0.2.5:
     resolution: {integrity: sha512-IXO6OCs9yg8tMKzfPZ1YmheJbZCiEsnBdcB03l0OcfK9prKnJb96siuHCr5Fl37/yo9DnKU+TLpxzTUspw9shg==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
-
-  lru-cache@11.5.3:
-    resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
-    engines: {node: 20 || >=22}
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -2114,13 +2304,9 @@ packages:
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
 
-  minimatch@11.0.5:
-    resolution: {integrity: sha512-snPlVppFcYWfLLFQGhDxUyBcHNtMlWmn3jtj7pEaO+DP8pqL0IvAzXhMYmn1z9ASNtgmwLBdFxSf4tMUB0OTKA==}
+  minimatch@11.0.22:
+    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
     engines: {node: 20 || >=22}
-
-  minipass@7.1.3:
-    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
-    engines: {node: '>=16 || 14 >=14.17'}
 
   mlly@1.8.2:
     resolution: {integrity: sha512-d+ObxMQFmbt10sretNDytwt85VrbkhhUA/JBGm1MPaWJ65Cl4wOgLaB1NYvJSZ0Ef03MMEU/0xpPMXUIQ29UfA==}
@@ -2141,12 +2327,12 @@ packages:
     resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
     engines: {node: '>=12.20.0'}
 
-  oxfmt@0.82.0:
-    resolution: {integrity: sha512-eiQrzNIwQd5Ew2UT6MX1a5vIYYocIlXv2w0eNooVMWaD0+DoeR7l4SflissRIMx8mNjHBlPi+xDBf6nAKJxYQw==}
+  oxfmt@0.84.0:
+    resolution: {integrity: sha512-KqySqB7PaApbMHyfqV2b1k44MkNYgRB6SxHdA/kTFvZoe5a+5rMEy9ctAi6F9xPeNfMd8ZYqNwBj8LloSn1eww==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
-      '@astrojs/compiler-rs': ^0.5.0
+      '@astrojs/compiler-rs': ^0.5.0 || ^0.6.0
       svelte: ^5.0.0
       vite-plus: '*'
     peerDependenciesMeta:
@@ -2157,12 +2343,12 @@ packages:
       vite-plus:
         optional: true
 
-  oxlint-tsgolint@7.0.2009:
-    resolution: {integrity: sha512-KlIxq6cR8+O71Q9iUyFbkFat98FPfKwXMUIYXl91sdD2Cb4vBCDzviB9Yafk9OyUmYMGpqiDegn+aaGwHYCiog==}
+  oxlint-tsgolint@7.1.2000:
+    resolution: {integrity: sha512-68l34ESlIXFn0JtCinOxbQbGQLBUW26FNXMzyNFjNdpRdHcKGuWF9hbalDC5qaZyc9X1O4Uo3pIQj76GUJIHaA==}
     hasBin: true
 
-  oxlint@1.97.0:
-    resolution: {integrity: sha512-0BSyNQtxjPxmp1e+suEfyKdNtT6b8oaMyeQy1kf1dO4slkJq2JOgdKsLGXBTZRtTtjXKhC6rEkkd731+6u4law==}
+  oxlint@1.99.0:
+    resolution: {integrity: sha512-0zssG4TwCY0FtIsaSfanm4t/vPwb1jMhF0b58OMvQk/gwdC+Zexe3s074qfQrIGVN1sIORH0qNONfebafe9MqA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -2180,9 +2366,9 @@ packages:
   package-manager-detector@1.10.0:
     resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
 
-  path-scurry@3.0.0:
-    resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
-    engines: {node: 18 || 20 || >=22}
+  path-scurry@4.1.5:
+    resolution: {integrity: sha512-yVN2n74Tx+DidAeKDI3u4qjpzNdlbCKQOYZD9pXJ1AD2FiT/ND3t6Mgvh+bMob/wmJMvY3W2dxHHA39EYmx0NA==}
+    engines: {node: 20 || >=22}
 
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
@@ -2219,8 +2405,8 @@ packages:
       yaml:
         optional: true
 
-  postcss@8.5.34:
-    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   pretty-format@27.5.1:
@@ -2247,8 +2433,8 @@ packages:
     resolution: {integrity: sha512-qYg9KP24dD5qka9J47d0aVky0N+b4fTU89LN9iDnjB5waksiC49rvMB0PrUJQGoTmH50XPiqOvAjDfaijGxYZw==}
     engines: {node: '>=8'}
 
-  rimraf@6.1.4:
-    resolution: {integrity: sha512-Fk3reQDVPZUMbEm7Zwxz03BWQMW3V5buSk9aU8OckTrO8A1nQtbqvYsAantGNermwsIsXcuOBqcoJ3HuMELctw==}
+  rimraf@6.1.6:
+    resolution: {integrity: sha512-pM3zwgzD1R0teSBwc/fPtyCmfdrU/xz6eS/3zK0obbTmDV1Pg50ep2qnSiXO4On71AMBgsSSrnET5U12OtYdlw==}
     engines: {node: 20 || >=22}
     hasBin: true
 
@@ -2262,8 +2448,8 @@ packages:
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
-  rollup@4.70.2:
-    resolution: {integrity: sha512-6+idIKZmqEkR8ELcsr4nQJ9oGkfEaBGPaEsw3GsFup8xJU70JVPaC0g8gFjyOmF202cpa0EtcuYN8azhxNizVA==}
+  rollup@4.71.1:
+    resolution: {integrity: sha512-5Wu/klxqKQmw8Nm0fihfD8bLQjvHMxaqp1sfJlfWg1mMkKpHcvxeBte2r3Jl1H9Dedm+BheVRtF6Arfsy0+0AQ==}
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
@@ -2318,6 +2504,10 @@ packages:
     resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
     engines: {node: '>=18'}
 
+  tinyexec@1.5.1:
+    resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
+    engines: {node: '>=18'}
+
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
@@ -2352,20 +2542,20 @@ packages:
       typescript:
         optional: true
 
-  turbo@2.11.14:
-    resolution: {integrity: sha512-Gbr1JioMrSQDTDOsDiyTslb5SHtmsoG51U9N10umeX/in6wvQL0Ph978WyMR1e4nc6L9j/xPFLdq/wMJRuEHbw==}
+  turbo@2.11.17:
+    resolution: {integrity: sha512-ISA2d/v3zKaj1OCzV+KX6kAzjU44x0+1p6YrP+NYWzxm7L4CoXwxFAJhzpWEsMmTwOs8bFiV8ms8olpu8QTY0w==}
     hasBin: true
 
-  typescript@7.0.2:
-    resolution: {integrity: sha512-8FYau96o3NKOhbjKi/qNvG/W5jhzxkbdm5sj9AbZ/5T5sWqn3hJgLfGx27sRKZWTvyzCP8dLRBTf5tBTSRVUNA==}
+  typescript@7.1.2:
+    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
 
-  undici-types@8.14.0:
-    resolution: {integrity: sha512-adaTpowOLjSeKhwA1+gEN/F8Bw/wmKH7Csw+01zmDB1TAYJ+COEn/Cfb9RXSUdssbZOdPBRvI6wOubXyzbiotQ==}
+  undici-types@8.14.1:
+    resolution: {integrity: sha512-yzyRonQ9qjBl2nyeY0t5/7K6j54Liqfi7zPRCn+GH1a+sIAUG+PMatjpIeKyZKgphmKmvtl5nX7xa3J6RJMqgQ==}
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
@@ -2460,8 +2650,8 @@ packages:
     engines: {node: '>=20.11'}
     hasBin: true
 
-  ws@8.23.1:
-    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2479,15 +2669,15 @@ packages:
 
 snapshots:
 
-  '@babel/code-frame@7.29.17':
+  '@babel/code-frame@7.29.20':
     dependencies:
-      '@babel/helper-validator-identifier': 7.29.17
+      '@babel/helper-validator-identifier': 7.29.20
       js-tokens: 4.0.0
       picocolors: 1.1.1
 
-  '@babel/helper-validator-identifier@7.29.17': {}
+  '@babel/helper-validator-identifier@7.29.20': {}
 
-  '@babel/runtime@7.29.17': {}
+  '@babel/runtime@7.29.20': {}
 
   '@babel/runtime@7.29.7': {}
 
@@ -2519,7 +2709,7 @@ snapshots:
       '@changesets/get-github-info': 1.0.1
       '@changesets/types': 7.1.0
 
-  '@changesets/cli@3.1.0':
+  '@changesets/cli@3.2.0':
     dependencies:
       '@changesets/apply-release-plan': 8.2.0
       '@changesets/assemble-release-plan': 7.1.0
@@ -2532,7 +2722,7 @@ snapshots:
       '@changesets/read': 1.1.0
       '@changesets/should-skip-package': 1.0.1
       '@changesets/types': 7.1.0
-      '@changesets/write': 1.1.0
+      '@changesets/write': 1.1.1
       '@clack/prompts': 1.9.0
       '@manypkg/get-packages': 3.1.0
       '@pnpm/deps.graph-sequencer': 1100.0.1
@@ -2541,7 +2731,7 @@ snapshots:
       launch-editor: 2.14.2
       package-manager-detector: 1.10.0
       semver: 7.8.6
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
 
   '@changesets/config@4.1.0':
     dependencies:
@@ -2556,7 +2746,7 @@ snapshots:
   '@changesets/format@0.1.3':
     dependencies:
       package-manager-detector: 1.10.0
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
 
   '@changesets/get-dependents-graph@3.0.1':
     dependencies:
@@ -2573,7 +2763,7 @@ snapshots:
       '@changesets/types': 7.1.0
       '@manypkg/get-packages': 3.1.0
       picomatch: 4.0.7
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
 
   '@changesets/parse@1.1.0':
     dependencies:
@@ -2598,7 +2788,7 @@ snapshots:
 
   '@changesets/types@7.1.0': {}
 
-  '@changesets/write@1.1.0':
+  '@changesets/write@1.1.1':
     dependencies:
       '@changesets/format': 0.1.3
       '@changesets/types': 7.1.0
@@ -2608,14 +2798,14 @@ snapshots:
   '@clack/core@1.6.0':
     dependencies:
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
+      fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
   '@clack/prompts@1.9.0':
     dependencies:
       '@clack/core': 1.6.0
       fast-string-width: 3.0.2
-      fast-wrap-ansi: 0.2.2
+      fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
   '@esbuild/aix-ppc64@0.27.7':
@@ -2774,7 +2964,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+  '@isaacs/nonrecursive-glob-match@1.1.10': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -2808,136 +2998,136 @@ snapshots:
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
 
-  '@oxfmt/binding-android-arm-eabi@0.82.0':
+  '@oxfmt/binding-android-arm-eabi@0.84.0':
     optional: true
 
-  '@oxfmt/binding-android-arm64@0.82.0':
+  '@oxfmt/binding-android-arm64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-darwin-arm64@0.82.0':
+  '@oxfmt/binding-darwin-arm64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-darwin-x64@0.82.0':
+  '@oxfmt/binding-darwin-x64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-freebsd-x64@0.82.0':
+  '@oxfmt/binding-freebsd-x64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-arm-gnueabihf@0.82.0':
+  '@oxfmt/binding-linux-arm-gnueabihf@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-arm-musleabihf@0.82.0':
+  '@oxfmt/binding-linux-arm-musleabihf@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-arm64-gnu@0.82.0':
+  '@oxfmt/binding-linux-arm64-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-arm64-musl@0.82.0':
+  '@oxfmt/binding-linux-arm64-musl@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-ppc64-gnu@0.82.0':
+  '@oxfmt/binding-linux-ppc64-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-riscv64-gnu@0.82.0':
+  '@oxfmt/binding-linux-riscv64-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-riscv64-musl@0.82.0':
+  '@oxfmt/binding-linux-riscv64-musl@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-s390x-gnu@0.82.0':
+  '@oxfmt/binding-linux-s390x-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-x64-gnu@0.82.0':
+  '@oxfmt/binding-linux-x64-gnu@0.84.0':
     optional: true
 
-  '@oxfmt/binding-linux-x64-musl@0.82.0':
+  '@oxfmt/binding-linux-x64-musl@0.84.0':
     optional: true
 
-  '@oxfmt/binding-openharmony-arm64@0.82.0':
+  '@oxfmt/binding-openharmony-arm64@0.84.0':
     optional: true
 
-  '@oxfmt/binding-win32-arm64-msvc@0.82.0':
+  '@oxfmt/binding-win32-arm64-msvc@0.84.0':
     optional: true
 
-  '@oxfmt/binding-win32-ia32-msvc@0.82.0':
+  '@oxfmt/binding-win32-ia32-msvc@0.84.0':
     optional: true
 
-  '@oxfmt/binding-win32-x64-msvc@0.82.0':
+  '@oxfmt/binding-win32-x64-msvc@0.84.0':
     optional: true
 
-  '@oxlint-tsgolint/darwin-arm64@7.0.2009':
+  '@oxlint-tsgolint/darwin-arm64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/darwin-x64@7.0.2009':
+  '@oxlint-tsgolint/darwin-x64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/linux-arm64@7.0.2009':
+  '@oxlint-tsgolint/linux-arm64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/linux-x64@7.0.2009':
+  '@oxlint-tsgolint/linux-x64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/win32-arm64@7.0.2009':
+  '@oxlint-tsgolint/win32-arm64@7.1.2000':
     optional: true
 
-  '@oxlint-tsgolint/win32-x64@7.0.2009':
+  '@oxlint-tsgolint/win32-x64@7.1.2000':
     optional: true
 
-  '@oxlint/binding-android-arm-eabi@1.97.0':
+  '@oxlint/binding-android-arm-eabi@1.99.0':
     optional: true
 
-  '@oxlint/binding-android-arm64@1.97.0':
+  '@oxlint/binding-android-arm64@1.99.0':
     optional: true
 
-  '@oxlint/binding-darwin-arm64@1.97.0':
+  '@oxlint/binding-darwin-arm64@1.99.0':
     optional: true
 
-  '@oxlint/binding-darwin-x64@1.97.0':
+  '@oxlint/binding-darwin-x64@1.99.0':
     optional: true
 
-  '@oxlint/binding-freebsd-x64@1.97.0':
+  '@oxlint/binding-freebsd-x64@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-arm-gnueabihf@1.97.0':
+  '@oxlint/binding-linux-arm-gnueabihf@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-arm-musleabihf@1.97.0':
+  '@oxlint/binding-linux-arm-musleabihf@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-arm64-gnu@1.97.0':
+  '@oxlint/binding-linux-arm64-gnu@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-arm64-musl@1.97.0':
+  '@oxlint/binding-linux-arm64-musl@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-ppc64-gnu@1.97.0':
+  '@oxlint/binding-linux-ppc64-gnu@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-riscv64-gnu@1.97.0':
+  '@oxlint/binding-linux-riscv64-gnu@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-riscv64-musl@1.97.0':
+  '@oxlint/binding-linux-riscv64-musl@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-s390x-gnu@1.97.0':
+  '@oxlint/binding-linux-s390x-gnu@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-x64-gnu@1.97.0':
+  '@oxlint/binding-linux-x64-gnu@1.99.0':
     optional: true
 
-  '@oxlint/binding-linux-x64-musl@1.97.0':
+  '@oxlint/binding-linux-x64-musl@1.99.0':
     optional: true
 
-  '@oxlint/binding-openharmony-arm64@1.97.0':
+  '@oxlint/binding-openharmony-arm64@1.99.0':
     optional: true
 
-  '@oxlint/binding-win32-arm64-msvc@1.97.0':
+  '@oxlint/binding-win32-arm64-msvc@1.99.0':
     optional: true
 
-  '@oxlint/binding-win32-ia32-msvc@1.97.0':
+  '@oxlint/binding-win32-ia32-msvc@1.99.0':
     optional: true
 
-  '@oxlint/binding-win32-x64-msvc@1.97.0':
+  '@oxlint/binding-win32-x64-msvc@1.99.0':
     optional: true
 
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
@@ -2949,431 +3139,552 @@ snapshots:
   '@rollup/rollup-android-arm-eabi@4.64.10':
     optional: true
 
-  '@rollup/rollup-android-arm-eabi@4.70.2':
+  '@rollup/rollup-android-arm-eabi@4.71.1':
     optional: true
 
   '@rollup/rollup-android-arm64@4.64.10':
     optional: true
 
-  '@rollup/rollup-android-arm64@4.70.2':
+  '@rollup/rollup-android-arm64@4.71.1':
     optional: true
 
-  '@rollup/rollup-android-x64@4.70.2':
+  '@rollup/rollup-android-x64@4.71.1':
     optional: true
 
   '@rollup/rollup-darwin-arm64@4.64.10':
     optional: true
 
-  '@rollup/rollup-darwin-arm64@4.70.2':
+  '@rollup/rollup-darwin-arm64@4.71.1':
     optional: true
 
   '@rollup/rollup-darwin-x64@4.64.10':
     optional: true
 
-  '@rollup/rollup-darwin-x64@4.70.2':
+  '@rollup/rollup-darwin-x64@4.71.1':
     optional: true
 
   '@rollup/rollup-freebsd-arm64@4.64.10':
     optional: true
 
-  '@rollup/rollup-freebsd-arm64@4.70.2':
+  '@rollup/rollup-freebsd-arm64@4.71.1':
     optional: true
 
   '@rollup/rollup-freebsd-x64@4.64.10':
     optional: true
 
-  '@rollup/rollup-freebsd-x64@4.70.2':
+  '@rollup/rollup-freebsd-x64@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-arm-gnueabihf@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-arm-gnueabihf@4.70.2':
+  '@rollup/rollup-linux-arm-gnueabihf@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-arm-musleabihf@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-arm-musleabihf@4.70.2':
+  '@rollup/rollup-linux-arm-musleabihf@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-arm64-gnu@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-arm64-gnu@4.70.2':
+  '@rollup/rollup-linux-arm64-gnu@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-arm64-musl@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-arm64-musl@4.70.2':
+  '@rollup/rollup-linux-arm64-musl@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-loong64-gnu@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-loong64-gnu@4.70.2':
+  '@rollup/rollup-linux-loong64-gnu@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-loong64-musl@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-loong64-musl@4.70.2':
+  '@rollup/rollup-linux-loong64-musl@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-ppc64-gnu@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-ppc64-gnu@4.70.2':
+  '@rollup/rollup-linux-ppc64-gnu@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-ppc64-musl@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-ppc64-musl@4.70.2':
+  '@rollup/rollup-linux-ppc64-musl@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-riscv64-gnu@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-riscv64-gnu@4.70.2':
+  '@rollup/rollup-linux-riscv64-gnu@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-riscv64-musl@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-riscv64-musl@4.70.2':
+  '@rollup/rollup-linux-riscv64-musl@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-s390x-gnu@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-s390x-gnu@4.70.2':
+  '@rollup/rollup-linux-s390x-gnu@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-x64-gnu@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-x64-gnu@4.70.2':
+  '@rollup/rollup-linux-x64-gnu@4.71.1':
     optional: true
 
   '@rollup/rollup-linux-x64-musl@4.64.10':
     optional: true
 
-  '@rollup/rollup-linux-x64-musl@4.70.2':
+  '@rollup/rollup-linux-x64-musl@4.71.1':
     optional: true
 
   '@rollup/rollup-openbsd-x64@4.64.10':
     optional: true
 
-  '@rollup/rollup-openbsd-x64@4.70.2':
+  '@rollup/rollup-openbsd-x64@4.71.1':
     optional: true
 
   '@rollup/rollup-openharmony-arm64@4.64.10':
     optional: true
 
-  '@rollup/rollup-openharmony-arm64@4.70.2':
+  '@rollup/rollup-openharmony-arm64@4.71.1':
     optional: true
 
   '@rollup/rollup-win32-arm64-msvc@4.64.10':
     optional: true
 
-  '@rollup/rollup-win32-arm64-msvc@4.70.2':
+  '@rollup/rollup-win32-arm64-msvc@4.71.1':
     optional: true
 
   '@rollup/rollup-win32-ia32-msvc@4.64.10':
     optional: true
 
-  '@rollup/rollup-win32-ia32-msvc@4.70.2':
+  '@rollup/rollup-win32-ia32-msvc@4.71.1':
     optional: true
 
   '@rollup/rollup-win32-x64-gnu@4.64.10':
     optional: true
 
-  '@rollup/rollup-win32-x64-gnu@4.70.2':
+  '@rollup/rollup-win32-x64-gnu@4.71.1':
     optional: true
 
   '@rollup/rollup-win32-x64-msvc@4.64.10':
     optional: true
 
-  '@rollup/rollup-win32-x64-msvc@4.70.2':
+  '@rollup/rollup-win32-x64-msvc@4.71.1':
     optional: true
 
-  '@solana-config/oxc@0.1.1(oxfmt@0.82.0)(oxlint@1.97.0(oxlint-tsgolint@7.0.2009))':
+  '@solana-config/oxc@0.1.1(oxfmt@0.84.0)(oxlint@1.99.0(oxlint-tsgolint@7.1.2000))':
     optionalDependencies:
-      oxfmt: 0.82.0
-      oxlint: 1.97.0(oxlint-tsgolint@7.0.2009)
+      oxfmt: 0.84.0
+      oxlint: 1.99.0(oxlint-tsgolint@7.1.2000)
 
-  '@solana-program/system@0.14.1(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/system@0.14.1(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana-program/system@0.16.0(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/system@0.16.0(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana-program/token@0.16.1(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/token@0.16.1(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana-program/system': 0.14.1(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana-program/system': 0.14.1(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana-program/token@0.18.0(@solana/kit@8.6.0(typescript@7.0.2))':
+  '@solana-program/token@0.19.0(@solana/kit@8.6.0(typescript@7.1.2))':
     dependencies:
-      '@solana-program/system': 0.16.0(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana-program/system': 0.16.0(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana/kit': 8.6.0(typescript@7.1.2)
 
-  '@solana/accounts@8.6.0(typescript@7.0.2)':
+  '@solana/accounts@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/addresses@8.6.0(typescript@7.0.2)':
+  '@solana/addresses@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/assertions': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
+      '@solana/assertions': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/assertions@8.6.0(typescript@7.0.2)':
+  '@solana/addresses@8.7.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/assertions': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.7.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs-core@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs-data-structures@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs-numbers@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs-strings@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/codecs@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/fixed-points': 8.6.0(typescript@7.0.2)
-      '@solana/options': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/errors@8.6.0(typescript@7.0.2)':
+  '@solana/assertions@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/assertions@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-core@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-core@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-data-structures@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-data-structures@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-numbers@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-numbers@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-strings@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs-strings@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/codecs@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/fixed-points': 8.6.0(typescript@7.1.2)
+      '@solana/options': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/errors@8.6.0(typescript@7.1.2)':
     dependencies:
       chalk: 5.6.2
       commander: 15.0.0
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/fast-stable-stringify@8.6.0(typescript@7.0.2)':
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/fixed-points@8.6.0(typescript@7.0.2)':
+  '@solana/errors@8.7.0(typescript@7.1.2)':
     dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      chalk: 5.6.2
+      commander: 15.1.0
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/functional@8.6.0(typescript@7.0.2)':
+  '@solana/fast-stable-stringify@8.6.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/instruction-plans@8.6.0(typescript@7.0.2)':
+  '@solana/fixed-points@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
+
+  '@solana/fixed-points@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/functional@8.6.0(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/functional@8.7.0(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/instruction-plans@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/instructions@8.6.0(typescript@7.0.2)':
+  '@solana/instruction-plans@8.7.0(typescript@7.1.2)':
     dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/instructions': 8.7.0(typescript@7.1.2)
+      '@solana/keys': 8.7.0(typescript@7.1.2)
+      '@solana/promises': 8.7.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.7.0(typescript@7.1.2)
+      '@solana/transactions': 8.7.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/keys@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/assertions': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/kit@8.6.0(typescript@7.0.2)':
+  '@solana/instructions@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/accounts': 8.6.0(typescript@7.0.2)
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/instruction-plans': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/offchain-messages': 8.6.0(typescript@7.0.2)
-      '@solana/plugin-core': 8.6.0(typescript@7.0.2)
-      '@solana/plugin-interfaces': 8.6.0(typescript@7.0.2)
-      '@solana/program-client-core': 8.6.0(typescript@7.0.2)
-      '@solana/programs': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/rpc': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-api': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-parsed-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
-      '@solana/sysvars': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-confirmation': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-introspection': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
+
+  '@solana/instructions@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/keys@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/assertions': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/keys@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/assertions': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.7.0(typescript@7.1.2)
+      '@solana/promises': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/kit@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/accounts': 8.6.0(typescript@7.1.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/offchain-messages': 8.6.0(typescript@7.1.2)
+      '@solana/plugin-core': 8.6.0(typescript@7.1.2)
+      '@solana/plugin-interfaces': 8.6.0(typescript@7.1.2)
+      '@solana/program-client-core': 8.6.0(typescript@7.1.2)
+      '@solana/programs': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/rpc': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-api': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-parsed-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/signers': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
+      '@solana/sysvars': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-confirmation': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-introspection': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
 
-  '@solana/nominal-types@8.6.0(typescript@7.0.2)':
+  '@solana/nominal-types@8.6.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/offchain-messages@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
+  '@solana/nominal-types@8.7.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
+
+  '@solana/offchain-messages@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/options@8.6.0(typescript@7.0.2)':
+  '@solana/offchain-messages@8.7.0(typescript@7.1.2)':
     dependencies:
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/keys': 8.7.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.7.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/plugin-core@8.6.0(typescript@7.0.2)':
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/plugin-interfaces@8.6.0(typescript@7.0.2)':
+  '@solana/options@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/accounts': 8.6.0(typescript@7.0.2)
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/instruction-plans': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/program-client-core@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/accounts': 8.6.0(typescript@7.0.2)
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/instruction-plans': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/plugin-interfaces': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-api': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
+  '@solana/plugin-core@8.6.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
+
+  '@solana/plugin-interfaces@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/accounts': 8.6.0(typescript@7.1.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/signers': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/programs@8.6.0(typescript@7.0.2)':
+  '@solana/program-client-core@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/accounts': 8.6.0(typescript@7.1.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/plugin-interfaces': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-api': 8.6.0(typescript@7.1.2)
+      '@solana/signers': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/promises@8.6.0(typescript@7.0.2)':
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/react@8.6.0(@solana/kit@8.6.0(typescript@7.0.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)':
+  '@solana/programs@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/kit': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/promises@8.6.0(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/promises@8.7.0(typescript@7.1.2)':
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/react@8.7.0(@solana/kit@8.6.0(typescript@7.1.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)':
+    dependencies:
+      '@solana/kit': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.7.0(typescript@7.1.2)
+      '@solana/signers': 8.7.0(typescript@7.1.2)
+      '@solana/subscribable': 8.7.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.7.0(typescript@7.1.2)
+      '@solana/transactions': 8.7.0(typescript@7.1.2)
       '@solana/wallet-standard-features': 1.5.0
       '@wallet-standard/base': 1.1.1
       '@wallet-standard/errors': 0.1.2
@@ -3387,265 +3698,338 @@ snapshots:
       - react-dom
       - typescript
 
-  '@solana/rpc-api@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-api@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-parsed-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transformers': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-parsed-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transformers': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/rpc-parsed-types@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-parsed-types@8.6.0(typescript@7.1.2)':
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/rpc-spec-types@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-spec-types@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/rpc-spec@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-spec@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/rpc-subscriptions-api@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-subscriptions-api@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transformers': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transformers': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/rpc-subscriptions-channel-websocket@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-subscriptions-channel-websocket@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
-      ws: 8.23.1
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
+      ws: 8.23.4
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@solana/rpc-subscriptions-spec@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-subscriptions-spec@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
 
-  '@solana/rpc-subscriptions@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-subscriptions@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/fast-stable-stringify': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-api': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-channel-websocket': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transformers': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/subscribable': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/fast-stable-stringify': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-api': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-channel-websocket': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transformers': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/subscribable': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - bufferutil
-      - fastestsmallesttextencoderdecoder
-      - utf-8-validate
-
-  '@solana/rpc-transformers@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/rpc-transport-http@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      undici-types: 8.14.0
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/rpc-types@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/fixed-points': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/rpc@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/fast-stable-stringify': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-api': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-spec-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transformers': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-transport-http': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/signers@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/instruction-plans': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/offchain-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/subscribable@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-
-  '@solana/sysvars@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/accounts': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
-    transitivePeerDependencies:
-      - fastestsmallesttextencoderdecoder
-
-  '@solana/transaction-confirmation@8.6.0(typescript@7.0.2)':
-    dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/rpc': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-subscriptions': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
-    optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
       - utf-8-validate
 
-  '@solana/transaction-introspection@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-transformers@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/transaction-messages@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-transport-http@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      undici-types: 8.14.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
+
+  '@solana/rpc-types@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/fixed-points': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/transactions@8.6.0(typescript@7.0.2)':
+  '@solana/rpc-types@8.7.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-data-structures': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-numbers': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-strings': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/functional': 8.6.0(typescript@7.0.2)
-      '@solana/instructions': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/nominal-types': 8.6.0(typescript@7.0.2)
-      '@solana/rpc-types': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
+      '@solana/addresses': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/fixed-points': 8.7.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.7.0(typescript@7.1.2)
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
-  '@solana/wallet-account-signer@8.6.0(typescript@7.0.2)':
+  '@solana/rpc@8.6.0(typescript@7.1.2)':
     dependencies:
-      '@solana/addresses': 8.6.0(typescript@7.0.2)
-      '@solana/codecs-core': 8.6.0(typescript@7.0.2)
-      '@solana/errors': 8.6.0(typescript@7.0.2)
-      '@solana/keys': 8.6.0(typescript@7.0.2)
-      '@solana/promises': 8.6.0(typescript@7.0.2)
-      '@solana/signers': 8.6.0(typescript@7.0.2)
-      '@solana/transaction-messages': 8.6.0(typescript@7.0.2)
-      '@solana/transactions': 8.6.0(typescript@7.0.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/fast-stable-stringify': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-api': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-spec-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transformers': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-transport-http': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/signers@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/offchain-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/signers@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/instruction-plans': 8.7.0(typescript@7.1.2)
+      '@solana/instructions': 8.7.0(typescript@7.1.2)
+      '@solana/keys': 8.7.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.7.0(typescript@7.1.2)
+      '@solana/offchain-messages': 8.7.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.7.0(typescript@7.1.2)
+      '@solana/transactions': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/subscribable@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/subscribable@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/promises': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+
+  '@solana/sysvars@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/accounts': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/transaction-confirmation@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/promises': 8.6.0(typescript@7.1.2)
+      '@solana/rpc': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-subscriptions': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - bufferutil
+      - fastestsmallesttextencoderdecoder
+      - utf-8-validate
+
+  '@solana/transaction-introspection@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+      '@solana/transactions': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/transaction-messages@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/transaction-messages@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/functional': 8.7.0(typescript@7.1.2)
+      '@solana/instructions': 8.7.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.7.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/transactions@8.6.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.6.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.6.0(typescript@7.1.2)
+      '@solana/errors': 8.6.0(typescript@7.1.2)
+      '@solana/functional': 8.6.0(typescript@7.1.2)
+      '@solana/instructions': 8.6.0(typescript@7.1.2)
+      '@solana/keys': 8.6.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.6.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.6.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.6.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/transactions@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-data-structures': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-numbers': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-strings': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/functional': 8.7.0(typescript@7.1.2)
+      '@solana/instructions': 8.7.0(typescript@7.1.2)
+      '@solana/keys': 8.7.0(typescript@7.1.2)
+      '@solana/nominal-types': 8.7.0(typescript@7.1.2)
+      '@solana/rpc-types': 8.7.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.7.0(typescript@7.1.2)
+    optionalDependencies:
+      typescript: 7.1.2
+    transitivePeerDependencies:
+      - fastestsmallesttextencoderdecoder
+
+  '@solana/wallet-account-signer@8.7.0(typescript@7.1.2)':
+    dependencies:
+      '@solana/addresses': 8.7.0(typescript@7.1.2)
+      '@solana/codecs-core': 8.7.0(typescript@7.1.2)
+      '@solana/errors': 8.7.0(typescript@7.1.2)
+      '@solana/keys': 8.7.0(typescript@7.1.2)
+      '@solana/promises': 8.7.0(typescript@7.1.2)
+      '@solana/signers': 8.7.0(typescript@7.1.2)
+      '@solana/transaction-messages': 8.7.0(typescript@7.1.2)
+      '@solana/transactions': 8.7.0(typescript@7.1.2)
       '@solana/wallet-standard-chains': 1.1.2
       '@solana/wallet-standard-features': 1.5.0
       '@wallet-standard/base': 1.1.1
@@ -3653,7 +4037,7 @@ snapshots:
       '@wallet-standard/ui': 1.0.3
       '@wallet-standard/ui-registry': 1.1.1
     optionalDependencies:
-      typescript: 7.0.2
+      typescript: 7.1.2
     transitivePeerDependencies:
       - fastestsmallesttextencoderdecoder
 
@@ -3668,8 +4052,8 @@ snapshots:
 
   '@testing-library/dom@10.4.1':
     dependencies:
-      '@babel/code-frame': 7.29.17
-      '@babel/runtime': 7.29.17
+      '@babel/code-frame': 7.29.20
+      '@babel/runtime': 7.29.20
       '@types/aria-query': 5.0.4
       aria-query: 5.3.0
       dom-accessibility-api: 0.5.16
@@ -3677,31 +4061,31 @@ snapshots:
       picocolors: 1.1.1
       pretty-format: 27.5.1
 
-  '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@testing-library/react@16.3.3(@testing-library/dom@10.4.1)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@babel/runtime': 7.29.7
       '@testing-library/dom': 10.4.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
-      '@types/react': 19.3.3
+      '@types/react': 19.3.4
 
-  '@turbo/darwin-64@2.11.14':
+  '@turbo/darwin-64@2.11.17':
     optional: true
 
-  '@turbo/darwin-arm64@2.11.14':
+  '@turbo/darwin-arm64@2.11.17':
     optional: true
 
-  '@turbo/linux-64@2.11.14':
+  '@turbo/linux-64@2.11.17':
     optional: true
 
-  '@turbo/linux-arm64@2.11.14':
+  '@turbo/linux-arm64@2.11.17':
     optional: true
 
-  '@turbo/windows-64@2.11.14':
+  '@turbo/windows-64@2.11.17':
     optional: true
 
-  '@turbo/windows-arm64@2.11.14':
+  '@turbo/windows-arm64@2.11.17':
     optional: true
 
   '@types/aria-query@5.0.4': {}
@@ -3717,11 +4101,11 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/node@26.6.11':
+  '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
 
-  '@types/react@19.3.3':
+  '@types/react@19.3.4':
     dependencies:
       csstype: 3.2.4
 
@@ -3729,76 +4113,79 @@ snapshots:
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
-  '@typescript/typescript-aix-ppc64@7.0.2':
+  '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-arm64@7.0.2':
+  '@typescript/typescript-android-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-darwin-x64@7.0.2':
+  '@typescript/typescript-darwin-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-arm64@7.0.2':
+  '@typescript/typescript-darwin-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-freebsd-x64@7.0.2':
+  '@typescript/typescript-freebsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm64@7.0.2':
+  '@typescript/typescript-freebsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-arm@7.0.2':
+  '@typescript/typescript-linux-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-loong64@7.0.2':
+  '@typescript/typescript-linux-arm@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-mips64el@7.0.2':
+  '@typescript/typescript-linux-loong64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-ppc64@7.0.2':
+  '@typescript/typescript-linux-mips64el@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-riscv64@7.0.2':
+  '@typescript/typescript-linux-ppc64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-s390x@7.0.2':
+  '@typescript/typescript-linux-riscv64@7.1.2':
     optional: true
 
-  '@typescript/typescript-linux-x64@7.0.2':
+  '@typescript/typescript-linux-s390x@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-arm64@7.0.2':
+  '@typescript/typescript-linux-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-netbsd-x64@7.0.2':
+  '@typescript/typescript-netbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-arm64@7.0.2':
+  '@typescript/typescript-netbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-openbsd-x64@7.0.2':
+  '@typescript/typescript-openbsd-arm64@7.1.2':
     optional: true
 
-  '@typescript/typescript-sunos-x64@7.0.2':
+  '@typescript/typescript-openbsd-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-arm64@7.0.2':
+  '@typescript/typescript-sunos-x64@7.1.2':
     optional: true
 
-  '@typescript/typescript-win32-x64@7.0.2':
+  '@typescript/typescript-win32-arm64@7.1.2':
     optional: true
 
-  '@vitest/mocker@5.1.2(vite@7.3.1(@types/node@26.6.11)(yaml@2.9.1))':
+  '@typescript/typescript-win32-x64@7.1.2':
+    optional: true
+
+  '@vitest/mocker@5.1.2(vite@7.3.1(@types/node@26.6.12)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 7.3.1(@types/node@26.6.11)(yaml@2.9.1)
+      vite: 7.3.1(@types/node@26.6.12)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -3893,13 +4280,13 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  brace-expansion@5.0.12:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
   buffer-image-size@0.6.4:
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   bundle-require@5.1.0(esbuild@0.28.2):
     dependencies:
@@ -3921,6 +4308,8 @@ snapshots:
   commander@13.1.0: {}
 
   commander@15.0.0: {}
+
+  commander@15.1.0: {}
 
   commander@4.1.1: {}
 
@@ -4010,7 +4399,7 @@ snapshots:
     dependencies:
       fast-string-truncated-width: 3.0.3
 
-  fast-wrap-ansi@0.2.2:
+  fast-wrap-ansi@0.2.4:
     dependencies:
       fast-string-width: 3.0.2
 
@@ -4027,21 +4416,20 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  glob@14.0.4:
+  glob@15.0.10:
     dependencies:
-      minimatch: 11.0.5
-      minipass: 7.1.3
-      path-scurry: 3.0.0
+      minimatch: 11.0.22
+      path-scurry: 4.1.5
 
   happy-dom@21.0.4:
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       '@types/whatwg-mimetype': 3.0.2
       '@types/ws': 8.18.2
       buffer-image-size: 0.6.4
       entities: 7.0.1
       whatwg-mimetype: 3.0.0
-      ws: 8.23.1
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -4067,36 +4455,36 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  litesvm-darwin-arm64@1.6.3:
+  litesvm-darwin-arm64@1.6.4:
     optional: true
 
-  litesvm-darwin-x64@1.6.3:
+  litesvm-darwin-x64@1.6.4:
     optional: true
 
-  litesvm-linux-arm64-gnu@1.6.3:
+  litesvm-linux-arm64-gnu@1.6.4:
     optional: true
 
-  litesvm-linux-arm64-musl@1.6.3:
+  litesvm-linux-arm64-musl@1.6.4:
     optional: true
 
-  litesvm-linux-x64-gnu@1.6.3:
+  litesvm-linux-x64-gnu@1.6.4:
     optional: true
 
-  litesvm-linux-x64-musl@1.6.3:
+  litesvm-linux-x64-musl@1.6.4:
     optional: true
 
-  litesvm@1.6.3(typescript@7.0.2):
+  litesvm@1.6.4(typescript@7.1.2):
     dependencies:
-      '@solana-program/system': 0.14.1(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana-program/token': 0.16.1(@solana/kit@8.6.0(typescript@7.0.2))
-      '@solana/kit': 8.6.0(typescript@7.0.2)
+      '@solana-program/system': 0.14.1(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana-program/token': 0.16.1(@solana/kit@8.6.0(typescript@7.1.2))
+      '@solana/kit': 8.6.0(typescript@7.1.2)
     optionalDependencies:
-      litesvm-darwin-arm64: 1.6.3
-      litesvm-darwin-x64: 1.6.3
-      litesvm-linux-arm64-gnu: 1.6.3
-      litesvm-linux-arm64-musl: 1.6.3
-      litesvm-linux-x64-gnu: 1.6.3
-      litesvm-linux-x64-musl: 1.6.3
+      litesvm-darwin-arm64: 1.6.4
+      litesvm-darwin-x64: 1.6.4
+      litesvm-linux-arm64-gnu: 1.6.4
+      litesvm-linux-arm64-musl: 1.6.4
+      litesvm-linux-x64-gnu: 1.6.4
+      litesvm-linux-x64-musl: 1.6.4
     transitivePeerDependencies:
       - bufferutil
       - fastestsmallesttextencoderdecoder
@@ -4104,8 +4492,6 @@ snapshots:
       - utf-8-validate
 
   load-tsconfig@0.2.5: {}
-
-  lru-cache@11.5.3: {}
 
   lz-string@1.5.0: {}
 
@@ -4117,12 +4503,10 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  minimatch@11.0.5:
+  minimatch@11.0.22:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.0.12
-
-  minipass@7.1.3: {}
+      '@isaacs/nonrecursive-glob-match': 1.1.10
+      brace-expansion: 5.1.6
 
   mlly@1.8.2:
     dependencies:
@@ -4143,70 +4527,67 @@ snapshots:
 
   obug@3.0.0: {}
 
-  oxfmt@0.82.0:
+  oxfmt@0.84.0:
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
-      '@oxfmt/binding-android-arm-eabi': 0.82.0
-      '@oxfmt/binding-android-arm64': 0.82.0
-      '@oxfmt/binding-darwin-arm64': 0.82.0
-      '@oxfmt/binding-darwin-x64': 0.82.0
-      '@oxfmt/binding-freebsd-x64': 0.82.0
-      '@oxfmt/binding-linux-arm-gnueabihf': 0.82.0
-      '@oxfmt/binding-linux-arm-musleabihf': 0.82.0
-      '@oxfmt/binding-linux-arm64-gnu': 0.82.0
-      '@oxfmt/binding-linux-arm64-musl': 0.82.0
-      '@oxfmt/binding-linux-ppc64-gnu': 0.82.0
-      '@oxfmt/binding-linux-riscv64-gnu': 0.82.0
-      '@oxfmt/binding-linux-riscv64-musl': 0.82.0
-      '@oxfmt/binding-linux-s390x-gnu': 0.82.0
-      '@oxfmt/binding-linux-x64-gnu': 0.82.0
-      '@oxfmt/binding-linux-x64-musl': 0.82.0
-      '@oxfmt/binding-openharmony-arm64': 0.82.0
-      '@oxfmt/binding-win32-arm64-msvc': 0.82.0
-      '@oxfmt/binding-win32-ia32-msvc': 0.82.0
-      '@oxfmt/binding-win32-x64-msvc': 0.82.0
+      '@oxfmt/binding-android-arm-eabi': 0.84.0
+      '@oxfmt/binding-android-arm64': 0.84.0
+      '@oxfmt/binding-darwin-arm64': 0.84.0
+      '@oxfmt/binding-darwin-x64': 0.84.0
+      '@oxfmt/binding-freebsd-x64': 0.84.0
+      '@oxfmt/binding-linux-arm-gnueabihf': 0.84.0
+      '@oxfmt/binding-linux-arm-musleabihf': 0.84.0
+      '@oxfmt/binding-linux-arm64-gnu': 0.84.0
+      '@oxfmt/binding-linux-arm64-musl': 0.84.0
+      '@oxfmt/binding-linux-ppc64-gnu': 0.84.0
+      '@oxfmt/binding-linux-riscv64-gnu': 0.84.0
+      '@oxfmt/binding-linux-riscv64-musl': 0.84.0
+      '@oxfmt/binding-linux-s390x-gnu': 0.84.0
+      '@oxfmt/binding-linux-x64-gnu': 0.84.0
+      '@oxfmt/binding-linux-x64-musl': 0.84.0
+      '@oxfmt/binding-openharmony-arm64': 0.84.0
+      '@oxfmt/binding-win32-arm64-msvc': 0.84.0
+      '@oxfmt/binding-win32-ia32-msvc': 0.84.0
+      '@oxfmt/binding-win32-x64-msvc': 0.84.0
 
-  oxlint-tsgolint@7.0.2009:
+  oxlint-tsgolint@7.1.2000:
     optionalDependencies:
-      '@oxlint-tsgolint/darwin-arm64': 7.0.2009
-      '@oxlint-tsgolint/darwin-x64': 7.0.2009
-      '@oxlint-tsgolint/linux-arm64': 7.0.2009
-      '@oxlint-tsgolint/linux-x64': 7.0.2009
-      '@oxlint-tsgolint/win32-arm64': 7.0.2009
-      '@oxlint-tsgolint/win32-x64': 7.0.2009
+      '@oxlint-tsgolint/darwin-arm64': 7.1.2000
+      '@oxlint-tsgolint/darwin-x64': 7.1.2000
+      '@oxlint-tsgolint/linux-arm64': 7.1.2000
+      '@oxlint-tsgolint/linux-x64': 7.1.2000
+      '@oxlint-tsgolint/win32-arm64': 7.1.2000
+      '@oxlint-tsgolint/win32-x64': 7.1.2000
 
-  oxlint@1.97.0(oxlint-tsgolint@7.0.2009):
+  oxlint@1.99.0(oxlint-tsgolint@7.1.2000):
     optionalDependencies:
-      '@oxlint/binding-android-arm-eabi': 1.97.0
-      '@oxlint/binding-android-arm64': 1.97.0
-      '@oxlint/binding-darwin-arm64': 1.97.0
-      '@oxlint/binding-darwin-x64': 1.97.0
-      '@oxlint/binding-freebsd-x64': 1.97.0
-      '@oxlint/binding-linux-arm-gnueabihf': 1.97.0
-      '@oxlint/binding-linux-arm-musleabihf': 1.97.0
-      '@oxlint/binding-linux-arm64-gnu': 1.97.0
-      '@oxlint/binding-linux-arm64-musl': 1.97.0
-      '@oxlint/binding-linux-ppc64-gnu': 1.97.0
-      '@oxlint/binding-linux-riscv64-gnu': 1.97.0
-      '@oxlint/binding-linux-riscv64-musl': 1.97.0
-      '@oxlint/binding-linux-s390x-gnu': 1.97.0
-      '@oxlint/binding-linux-x64-gnu': 1.97.0
-      '@oxlint/binding-linux-x64-musl': 1.97.0
-      '@oxlint/binding-openharmony-arm64': 1.97.0
-      '@oxlint/binding-win32-arm64-msvc': 1.97.0
-      '@oxlint/binding-win32-ia32-msvc': 1.97.0
-      '@oxlint/binding-win32-x64-msvc': 1.97.0
-      oxlint-tsgolint: 7.0.2009
+      '@oxlint/binding-android-arm-eabi': 1.99.0
+      '@oxlint/binding-android-arm64': 1.99.0
+      '@oxlint/binding-darwin-arm64': 1.99.0
+      '@oxlint/binding-darwin-x64': 1.99.0
+      '@oxlint/binding-freebsd-x64': 1.99.0
+      '@oxlint/binding-linux-arm-gnueabihf': 1.99.0
+      '@oxlint/binding-linux-arm-musleabihf': 1.99.0
+      '@oxlint/binding-linux-arm64-gnu': 1.99.0
+      '@oxlint/binding-linux-arm64-musl': 1.99.0
+      '@oxlint/binding-linux-ppc64-gnu': 1.99.0
+      '@oxlint/binding-linux-riscv64-gnu': 1.99.0
+      '@oxlint/binding-linux-riscv64-musl': 1.99.0
+      '@oxlint/binding-linux-s390x-gnu': 1.99.0
+      '@oxlint/binding-linux-x64-gnu': 1.99.0
+      '@oxlint/binding-linux-x64-musl': 1.99.0
+      '@oxlint/binding-openharmony-arm64': 1.99.0
+      '@oxlint/binding-win32-arm64-msvc': 1.99.0
+      '@oxlint/binding-win32-ia32-msvc': 1.99.0
+      '@oxlint/binding-win32-x64-msvc': 1.99.0
+      oxlint-tsgolint: 7.1.2000
 
   package-json-from-dist@1.0.1: {}
 
   package-manager-detector@1.10.0: {}
 
-  path-scurry@3.0.0:
-    dependencies:
-      lru-cache: 11.5.3
-      minipass: 7.1.3
+  path-scurry@4.1.5: {}
 
   pathe@2.0.3: {}
 
@@ -4222,14 +4603,14 @@ snapshots:
       mlly: 1.8.2
       pathe: 2.0.3
 
-  postcss-load-config@6.0.1(postcss@8.5.34)(yaml@2.9.1):
+  postcss-load-config@6.0.1(postcss@8.5.35)(yaml@2.9.1):
     dependencies:
       lilconfig: 3.1.4
     optionalDependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
       yaml: 2.9.1
 
-  postcss@8.5.34:
+  postcss@8.5.35:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -4254,9 +4635,9 @@ snapshots:
 
   resolve-from@5.0.0: {}
 
-  rimraf@6.1.4:
+  rimraf@6.1.6:
     dependencies:
-      glob: 14.0.4
+      glob: 15.0.10
       package-json-from-dist: 1.0.1
 
   rollup@3.29.5:
@@ -4295,36 +4676,36 @@ snapshots:
       '@rollup/rollup-win32-x64-msvc': 4.64.10
       fsevents: 2.3.3
 
-  rollup@4.70.2:
+  rollup@4.71.1:
     dependencies:
       '@types/estree': 1.0.11
     optionalDependencies:
-      '@rollup/rollup-android-arm-eabi': 4.70.2
-      '@rollup/rollup-android-arm64': 4.70.2
-      '@rollup/rollup-android-x64': 4.70.2
-      '@rollup/rollup-darwin-arm64': 4.70.2
-      '@rollup/rollup-darwin-x64': 4.70.2
-      '@rollup/rollup-freebsd-arm64': 4.70.2
-      '@rollup/rollup-freebsd-x64': 4.70.2
-      '@rollup/rollup-linux-arm-gnueabihf': 4.70.2
-      '@rollup/rollup-linux-arm-musleabihf': 4.70.2
-      '@rollup/rollup-linux-arm64-gnu': 4.70.2
-      '@rollup/rollup-linux-arm64-musl': 4.70.2
-      '@rollup/rollup-linux-loong64-gnu': 4.70.2
-      '@rollup/rollup-linux-loong64-musl': 4.70.2
-      '@rollup/rollup-linux-ppc64-gnu': 4.70.2
-      '@rollup/rollup-linux-ppc64-musl': 4.70.2
-      '@rollup/rollup-linux-riscv64-gnu': 4.70.2
-      '@rollup/rollup-linux-riscv64-musl': 4.70.2
-      '@rollup/rollup-linux-s390x-gnu': 4.70.2
-      '@rollup/rollup-linux-x64-gnu': 4.70.2
-      '@rollup/rollup-linux-x64-musl': 4.70.2
-      '@rollup/rollup-openbsd-x64': 4.70.2
-      '@rollup/rollup-openharmony-arm64': 4.70.2
-      '@rollup/rollup-win32-arm64-msvc': 4.70.2
-      '@rollup/rollup-win32-ia32-msvc': 4.70.2
-      '@rollup/rollup-win32-x64-gnu': 4.70.2
-      '@rollup/rollup-win32-x64-msvc': 4.70.2
+      '@rollup/rollup-android-arm-eabi': 4.71.1
+      '@rollup/rollup-android-arm64': 4.71.1
+      '@rollup/rollup-android-x64': 4.71.1
+      '@rollup/rollup-darwin-arm64': 4.71.1
+      '@rollup/rollup-darwin-x64': 4.71.1
+      '@rollup/rollup-freebsd-arm64': 4.71.1
+      '@rollup/rollup-freebsd-x64': 4.71.1
+      '@rollup/rollup-linux-arm-gnueabihf': 4.71.1
+      '@rollup/rollup-linux-arm-musleabihf': 4.71.1
+      '@rollup/rollup-linux-arm64-gnu': 4.71.1
+      '@rollup/rollup-linux-arm64-musl': 4.71.1
+      '@rollup/rollup-linux-loong64-gnu': 4.71.1
+      '@rollup/rollup-linux-loong64-musl': 4.71.1
+      '@rollup/rollup-linux-ppc64-gnu': 4.71.1
+      '@rollup/rollup-linux-ppc64-musl': 4.71.1
+      '@rollup/rollup-linux-riscv64-gnu': 4.71.1
+      '@rollup/rollup-linux-riscv64-musl': 4.71.1
+      '@rollup/rollup-linux-s390x-gnu': 4.71.1
+      '@rollup/rollup-linux-x64-gnu': 4.71.1
+      '@rollup/rollup-linux-x64-musl': 4.71.1
+      '@rollup/rollup-openbsd-x64': 4.71.1
+      '@rollup/rollup-openharmony-arm64': 4.71.1
+      '@rollup/rollup-win32-arm64-msvc': 4.71.1
+      '@rollup/rollup-win32-ia32-msvc': 4.71.1
+      '@rollup/rollup-win32-x64-gnu': 4.71.1
+      '@rollup/rollup-win32-x64-msvc': 4.71.1
       fsevents: 2.3.3
 
   scheduler@0.28.0: {}
@@ -4365,6 +4746,8 @@ snapshots:
 
   tinyexec@1.4.0: {}
 
+  tinyexec@1.5.1: {}
+
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
@@ -4376,7 +4759,7 @@ snapshots:
 
   ts-interface-checker@0.1.13: {}
 
-  tsup@9.0.0(postcss@8.5.34)(typescript@7.0.2)(yaml@2.9.1):
+  tsup@9.0.0(postcss@8.5.35)(typescript@7.1.2)(yaml@2.9.1):
     dependencies:
       bundle-require: 5.1.0(esbuild@0.28.2)
       cac: 7.1.0
@@ -4387,7 +4770,7 @@ snapshots:
       joycon: 3.1.1
       obug: 3.0.0
       picocolors: 1.1.1
-      postcss-load-config: 6.0.1(postcss@8.5.34)(yaml@2.9.1)
+      postcss-load-config: 6.0.1(postcss@8.5.35)(yaml@2.9.1)
       resolve-from: 5.0.0
       rollup: 4.64.10
       source-map-js: 1.2.2
@@ -4396,68 +4779,69 @@ snapshots:
       tinyglobby: 0.2.17
       tree-kill: 1.2.2
     optionalDependencies:
-      postcss: 8.5.34
-      typescript: 7.0.2
+      postcss: 8.5.35
+      typescript: 7.1.2
     transitivePeerDependencies:
       - jiti
       - tsx
       - yaml
 
-  turbo@2.11.14:
+  turbo@2.11.17:
     optionalDependencies:
-      '@turbo/darwin-64': 2.11.14
-      '@turbo/darwin-arm64': 2.11.14
-      '@turbo/linux-64': 2.11.14
-      '@turbo/linux-arm64': 2.11.14
-      '@turbo/windows-64': 2.11.14
-      '@turbo/windows-arm64': 2.11.14
+      '@turbo/darwin-64': 2.11.17
+      '@turbo/darwin-arm64': 2.11.17
+      '@turbo/linux-64': 2.11.17
+      '@turbo/linux-arm64': 2.11.17
+      '@turbo/windows-64': 2.11.17
+      '@turbo/windows-arm64': 2.11.17
 
-  typescript@7.0.2:
+  typescript@7.1.2:
     optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.0.2
-      '@typescript/typescript-darwin-arm64': 7.0.2
-      '@typescript/typescript-darwin-x64': 7.0.2
-      '@typescript/typescript-freebsd-arm64': 7.0.2
-      '@typescript/typescript-freebsd-x64': 7.0.2
-      '@typescript/typescript-linux-arm': 7.0.2
-      '@typescript/typescript-linux-arm64': 7.0.2
-      '@typescript/typescript-linux-loong64': 7.0.2
-      '@typescript/typescript-linux-mips64el': 7.0.2
-      '@typescript/typescript-linux-ppc64': 7.0.2
-      '@typescript/typescript-linux-riscv64': 7.0.2
-      '@typescript/typescript-linux-s390x': 7.0.2
-      '@typescript/typescript-linux-x64': 7.0.2
-      '@typescript/typescript-netbsd-arm64': 7.0.2
-      '@typescript/typescript-netbsd-x64': 7.0.2
-      '@typescript/typescript-openbsd-arm64': 7.0.2
-      '@typescript/typescript-openbsd-x64': 7.0.2
-      '@typescript/typescript-sunos-x64': 7.0.2
-      '@typescript/typescript-win32-arm64': 7.0.2
-      '@typescript/typescript-win32-x64': 7.0.2
+      '@typescript/typescript-aix-ppc64': 7.1.2
+      '@typescript/typescript-android-arm64': 7.1.2
+      '@typescript/typescript-darwin-arm64': 7.1.2
+      '@typescript/typescript-darwin-x64': 7.1.2
+      '@typescript/typescript-freebsd-arm64': 7.1.2
+      '@typescript/typescript-freebsd-x64': 7.1.2
+      '@typescript/typescript-linux-arm': 7.1.2
+      '@typescript/typescript-linux-arm64': 7.1.2
+      '@typescript/typescript-linux-loong64': 7.1.2
+      '@typescript/typescript-linux-mips64el': 7.1.2
+      '@typescript/typescript-linux-ppc64': 7.1.2
+      '@typescript/typescript-linux-riscv64': 7.1.2
+      '@typescript/typescript-linux-s390x': 7.1.2
+      '@typescript/typescript-linux-x64': 7.1.2
+      '@typescript/typescript-netbsd-arm64': 7.1.2
+      '@typescript/typescript-netbsd-x64': 7.1.2
+      '@typescript/typescript-openbsd-arm64': 7.1.2
+      '@typescript/typescript-openbsd-x64': 7.1.2
+      '@typescript/typescript-sunos-x64': 7.1.2
+      '@typescript/typescript-win32-arm64': 7.1.2
+      '@typescript/typescript-win32-x64': 7.1.2
 
   ufo@1.6.4: {}
 
-  undici-types@8.14.0: {}
+  undici-types@8.14.1: {}
 
   undici-types@8.9.0: {}
 
-  vite@7.3.1(@types/node@26.6.11)(yaml@2.9.1):
+  vite@7.3.1(@types/node@26.6.12)(yaml@2.9.1):
     dependencies:
       esbuild: 0.27.7
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
-      postcss: 8.5.34
-      rollup: 4.70.2
+      postcss: 8.5.35
+      rollup: 4.71.1
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       fsevents: 2.3.3
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@7.3.1(@types/node@26.6.11)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@26.6.12)(happy-dom@21.0.4)(vite@7.3.1(@types/node@26.6.12)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@7.3.1(@types/node@26.6.11)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@7.3.1(@types/node@26.6.12)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -4468,10 +4852,10 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.4.0
       tinyglobby: 0.2.17
-      vite: 7.3.1(@types/node@26.6.11)(yaml@2.9.1)
+      vite: 7.3.1(@types/node@26.6.12)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       happy-dom: 21.0.4
     transitivePeerDependencies:
       - msw
@@ -4480,6 +4864,6 @@ snapshots:
 
   why-is-node-running@3.2.1: {}
 
-  ws@8.23.1: {}
+  ws@8.23.4: {}
 
   yaml@2.9.1: {}
