@@ -188,10 +188,10 @@ export type RpcTransactionPlanExecutorConfig = {
      *
      * When `true` (default), any resource limit that is still provisory or
      * unset is estimated via a simulation and replaced with the estimated
-     * value (with a compute unit buffer applied via
-     * `getComputeUnitLimitFromEstimate`). When `false`, no estimation
-     * simulation is performed and the message is sent with exactly the
-     * resource limits it already carries.
+     * value (with a buffer applied via `getComputeUnitLimitFromEstimate`
+     * and `getLoadedAccountsDataSizeLimitFromEstimate`). When `false`, no
+     * estimation simulation is performed and the message is sent with exactly
+     * the resource limits it already carries.
      *
      * This should match the `estimateResourceLimits` option passed to
      * {@link rpcTransactionPlanner}, which controls whether provisory limits
@@ -218,6 +218,22 @@ export type RpcTransactionPlanExecutorConfig = {
      * @returns The compute unit limit to set on the transaction.
      */
     getComputeUnitLimitFromEstimate?: (estimatedComputeUnits: number) => number;
+    /**
+     * Maps the estimated loaded accounts data size from simulation to the
+     * loaded accounts data size limit to set on version 1 transactions, adding
+     * headroom to account for accounts that grow between simulation and
+     * execution.
+     *
+     * By default, a function is used that adds a buffer on top of the
+     * estimate of 32 KiB or 10%, whichever is greater.
+     *
+     * The returned value is always rounded up to an integer and capped at
+     * 64 MiB, the maximum loaded accounts data size allowed per transaction.
+     *
+     * @param estimatedBytes - The loaded accounts data size during simulation, in bytes.
+     * @returns The loaded accounts data size limit to set on the transaction, in bytes.
+     */
+    getLoadedAccountsDataSizeLimitFromEstimate?: (estimatedBytes: number) => number;
     /**
      * The maximum number of concurrent executions allowed.
      * Defaults to 10.
@@ -263,6 +279,11 @@ export type RpcTransactionPlanSigningExecutorConfig = {
      * transaction. The result is capped at 1,400,000 compute units.
      */
     getComputeUnitLimitFromEstimate?: (estimatedComputeUnits: number) => number;
+    /**
+     * Maps the estimated loaded accounts data size, in bytes, to the limit set
+     * on version 1 transactions. The result is capped at 64 MiB.
+     */
+    getLoadedAccountsDataSizeLimitFromEstimate?: (estimatedBytes: number) => number;
     /**
      * The maximum number of transactions prepared and signed concurrently
      * across all calls to this signing executor. Defaults to 10.
@@ -363,6 +384,8 @@ function createSendingExecutor(
     const shouldEstimateResourceLimits = config.estimateResourceLimits ?? true;
     const getComputeUnitLimitFromEstimate =
         config.getComputeUnitLimitFromEstimate ?? getDefaultComputeUnitLimitFromEstimate;
+    const getLoadedAccountsDataSizeLimitFromEstimate =
+        config.getLoadedAccountsDataSizeLimitFromEstimate ?? getDefaultLoadedAccountsDataSizeLimitFromEstimate;
     const skipPreflight = config.skipPreflight ?? false;
 
     return createTransactionPlanExecutor<RpcSendContext>({
@@ -382,6 +405,7 @@ function createSendingExecutor(
                 bufferAndRecoverResourceLimits(
                     estimateResourceLimits,
                     getComputeUnitLimitFromEstimate,
+                    getLoadedAccountsDataSizeLimitFromEstimate,
                     skipPreflight,
                     () => {
                         didSimulateToEstimate = true;
@@ -429,11 +453,14 @@ function createSigningExecutor(
     const shouldEstimateResourceLimits = config.estimateResourceLimits ?? true;
     const getComputeUnitLimitFromEstimate =
         config.getComputeUnitLimitFromEstimate ?? getDefaultComputeUnitLimitFromEstimate;
+    const getLoadedAccountsDataSizeLimitFromEstimate =
+        config.getLoadedAccountsDataSizeLimitFromEstimate ?? getDefaultLoadedAccountsDataSizeLimitFromEstimate;
     const estimateResourceLimits = estimateResourceLimitsFactory({ rpc: client.rpc });
     const estimateAndSetResourceLimits = estimateAndSetResourceLimitsFactory(
         bufferAndRecoverResourceLimits(
             estimateResourceLimits,
             getComputeUnitLimitFromEstimate,
+            getLoadedAccountsDataSizeLimitFromEstimate,
             /* skipPreflight */ false,
         ),
     );
@@ -533,7 +560,47 @@ function getDefaultComputeUnitLimitFromEstimate(estimatedComputeUnits: number): 
 }
 
 /**
- * Wraps a resource limit estimator to buffer the estimated compute unit limit
+ * The minimum buffer, in bytes, added on top of the estimate by
+ * {@link getDefaultLoadedAccountsDataSizeLimitFromEstimate}.
+ *
+ * This value (32 KiB) is the size of the pages in which the runtime charges for
+ * the requested limit, so the minimum buffer adds a single page to the cost of
+ * the transaction, i.e. 8 compute units. It leaves room for an account to grow
+ * by the most a single instruction can grow it (10 KiB) three times over.
+ *
+ * @see https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/cost-model/src/cost_model.rs#L195
+ */
+const MIN_LOADED_ACCOUNTS_DATA_SIZE_BUFFER = 32 * 1024;
+/**
+ * The maximum loaded accounts data size limit allowed per transaction (64 MiB).
+ *
+ * @see https://github.com/anza-xyz/agave/blob/1336c90739ae64c1abb5dcdd92bd412afb184d89/program-runtime/src/execution_budget.rs#L40
+ */
+const MAX_LOADED_ACCOUNTS_DATA_SIZE_LIMIT = 64 * 1024 * 1024;
+/** The margin added to loaded accounts data size estimates (10%). */
+const LOADED_ACCOUNTS_DATA_SIZE_MARGIN = 0.1;
+
+/**
+ * The default function used to derive a loaded accounts data size limit from an
+ * estimate.
+ *
+ * It adds a buffer on top of the estimate that is the greater of a fixed
+ * minimum ({@link MIN_LOADED_ACCOUNTS_DATA_SIZE_BUFFER}) and a margin of
+ * {@link LOADED_ACCOUNTS_DATA_SIZE_MARGIN}. This accounts for accounts that are
+ * created or grow between simulation and execution. Unlike the compute unit
+ * margin, this one does not decay for higher estimates because requesting more
+ * data is cheap: 8 compute units per 32 KiB.
+ *
+ * @param estimatedBytes - The loaded accounts data size during simulation, in bytes.
+ * @returns The loaded accounts data size limit to set on the transaction, in bytes.
+ */
+function getDefaultLoadedAccountsDataSizeLimitFromEstimate(estimatedBytes: number): number {
+    const extraBytes = Math.ceil(estimatedBytes * LOADED_ACCOUNTS_DATA_SIZE_MARGIN);
+    return estimatedBytes + Math.max(MIN_LOADED_ACCOUNTS_DATA_SIZE_BUFFER, extraBytes);
+}
+
+/**
+ * Wraps a resource limit estimator to buffer the estimated resource limits
  * and, optionally, recover from failed estimation simulations.
  *
  * The returned estimator is intended to be passed to
@@ -542,11 +609,13 @@ function getDefaultComputeUnitLimitFromEstimate(estimatedComputeUnits: number): 
  * optional. When provided, it is invoked exactly once after a simulation has
  * produced limits (i.e. not on a non-recoverable failure).
  *
- * The `getComputeUnitLimitFromEstimate` function is applied to the compute unit
- * limit only, to account for variations between simulation and execution. It is
- * applied on both the success path and the recovery path, and its result is
- * rounded up to an integer and capped at {@link MAX_COMPUTE_UNIT_LIMIT} (the
- * per-transaction maximum).
+ * The `getComputeUnitLimitFromEstimate` and
+ * `getLoadedAccountsDataSizeLimitFromEstimate` functions are applied to their
+ * respective limits to account for variations between simulation and execution.
+ * They are applied on both the success path and the recovery path, and their
+ * results are rounded up to an integer and capped at the per-transaction maximum
+ * ({@link MAX_COMPUTE_UNIT_LIMIT} and {@link MAX_LOADED_ACCOUNTS_DATA_SIZE_LIMIT}).
+ * The loaded accounts data size limit is left out when the estimate has none.
  *
  * When `skipPreflight` is `true` and the estimation simulation fails, the
  * consumed resources from the failed simulation are used so the transaction
@@ -555,13 +624,15 @@ function getDefaultComputeUnitLimitFromEstimate(estimatedComputeUnits: number): 
  * @param estimateResourceLimits - The underlying estimator, typically created by
  *   {@link estimateResourceLimitsFactory}.
  * @param getComputeUnitLimitFromEstimate - Maps the estimated compute units to the limit to set.
+ * @param getLoadedAccountsDataSizeLimitFromEstimate - Maps the estimated loaded accounts data size to the limit to set.
  * @param skipPreflight - Whether to recover from failed simulations using consumed resources.
  * @param onSimulate - Optionally called once a simulation has been performed and an estimate produced.
- * @returns An estimator that applies a compute unit buffer and recovery behaviour.
+ * @returns An estimator that applies resource limit buffers and recovery behaviour.
  */
 function bufferAndRecoverResourceLimits(
     estimateResourceLimits: ReturnType<typeof estimateResourceLimitsFactory>,
     getComputeUnitLimitFromEstimate: (estimatedComputeUnits: number) => number,
+    getLoadedAccountsDataSizeLimitFromEstimate: (estimatedBytes: number) => number,
     skipPreflight: boolean,
     onSimulate?: () => void,
 ): ReturnType<typeof estimateResourceLimitsFactory> {
@@ -596,14 +667,22 @@ function bufferAndRecoverResourceLimits(
         // above and never gets here.
         onSimulate?.();
 
-        // Apply the compute unit buffer to the estimated compute unit limit,
-        // rounding up to an integer and capping at the per-transaction maximum.
+        // Apply the buffers to the estimated limits, rounding up to an integer
+        // and capping at the per-transaction maximum.
         return {
             ...estimate,
             computeUnitLimit: Math.min(
                 MAX_COMPUTE_UNIT_LIMIT,
                 Math.ceil(getComputeUnitLimitFromEstimate(estimate.computeUnitLimit)),
             ),
+            ...(estimate.loadedAccountsDataSizeLimit === undefined
+                ? {}
+                : {
+                      loadedAccountsDataSizeLimit: Math.min(
+                          MAX_LOADED_ACCOUNTS_DATA_SIZE_LIMIT,
+                          Math.ceil(getLoadedAccountsDataSizeLimitFromEstimate(estimate.loadedAccountsDataSizeLimit)),
+                      ),
+                  }),
         } as ResourceLimitsEstimate<typeof transactionMessage>;
     };
 }
