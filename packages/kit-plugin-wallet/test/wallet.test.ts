@@ -2,7 +2,7 @@ import { createClient, extendClient, SOLANA_ERROR__WALLET__NO_SIGNER_CONNECTED, 
 import { describe, expect, it, vi } from 'vitest';
 
 import { walletIdentity, walletPayer, walletSigner, walletWithoutSigner } from '../src';
-import { createMockAccount, createMockUiWallet, createSignerMock, mockSigner, registerWallet } from './_setup';
+import { createMockAccount, createMockUiWallet, createSignerMock, registerWallet } from './_setup';
 
 describe.skipIf(!__BROWSER__)('walletWithoutSigner plugin (browser)', () => {
     it('installs neither subscribeToPayer nor subscribeToIdentity', () => {
@@ -65,7 +65,7 @@ describe.skipIf(!__BROWSER__)('walletPayer plugin (browser)', () => {
         const client = createClient().use(walletPayer({ chain: 'solana:mainnet', storage: null }));
         await client.wallet.connect(mockWallet);
 
-        expect(client.payer).toBe(mockSigner);
+        expect(client.payer).toBe(client.wallet.getState().connected!.signer);
     });
 
     it('payer throws after disconnect', async () => {
@@ -79,7 +79,7 @@ describe.skipIf(!__BROWSER__)('walletPayer plugin (browser)', () => {
 
         const client = createClient().use(walletPayer({ chain: 'solana:mainnet', storage: null }));
         await client.wallet.connect(mockWallet);
-        expect(client.payer).toBe(mockSigner);
+        expect(client.payer).toBe(client.wallet.getState().connected!.signer);
 
         await client.wallet.disconnect();
         expect(() => client.payer).toThrow('No signing wallet connected');
@@ -133,8 +133,8 @@ describe.skipIf(!__BROWSER__)('walletSigner plugin (browser)', () => {
         const client = createClient().use(walletSigner({ chain: 'solana:mainnet', storage: null }));
         await client.wallet.connect(mockWallet);
 
-        expect(client.payer).toBe(mockSigner);
-        expect(client.identity).toBe(mockSigner);
+        expect(client.payer).toBe(client.wallet.getState().connected!.signer);
+        expect(client.identity).toBe(client.wallet.getState().connected!.signer);
     });
 
     it('both payer and identity throw when not connected', () => {
@@ -178,7 +178,7 @@ describe.skipIf(!__BROWSER__)('walletIdentity plugin (browser)', () => {
         const client = createClient().use(walletIdentity({ chain: 'solana:mainnet', storage: null }));
         await client.wallet.connect(mockWallet);
 
-        expect(client.identity).toBe(mockSigner);
+        expect(client.identity).toBe(client.wallet.getState().connected!.signer);
         // walletIdentity must not define a payer getter.
         expect('payer' in client).toBe(false);
     });
