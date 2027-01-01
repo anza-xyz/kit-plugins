@@ -1,7 +1,9 @@
 import {
     ClientWithPayer,
     ClusterUrl,
+    createDefaultRpcTransport,
     createSolanaRpc,
+    createSolanaRpcFromTransport,
     createSolanaRpcSubscriptions,
     DefaultRpcSubscriptionsChannelConfig,
     DevnetUrl,
@@ -18,6 +20,7 @@ import {
 
 import { rpcAirdrop } from './airdrop';
 import { rpcGetMinimumBalance } from './get-minimum-balance';
+import { getRateLimitedTransport } from './rate-limited-transport';
 import { rpcSubscriptionsConnection } from './rpc';
 import { rpcTransactionPlanSendingExecutor, rpcTransactionPlanSigningExecutor } from './transaction-plan-executor';
 import { rpcTransactionPlanner, TransactionPlannerConfig } from './transaction-planner';
@@ -40,6 +43,22 @@ import { rpcTransactionPlanner, TransactionPlannerConfig } from './transaction-p
  * ```
  */
 export type SolanaRpcConnectionConfig<TClusterUrl extends ClusterUrl = ClusterUrl> = {
+    /**
+     * The maximum number of HTTP requests to send to the RPC endpoint in any
+     * one second period. Must be a positive integer.
+     *
+     * Up to this many requests are sent immediately. Requests over the limit
+     * are queued and sent in order, as soon as the limit allows it. Requests
+     * that are aborted while queued do not count towards the limit. Identical
+     * requests that Kit coalesces into a single HTTP request count once.
+     *
+     * The limit applies to everything that goes through `client.rpc`, including
+     * the requests made by other plugins. It does not apply to RPC
+     * Subscriptions.
+     *
+     * Defaults to no limit.
+     */
+    maxRequestsPerSecond?: number;
     /** Optional configuration forwarded to {@link createSolanaRpc}. */
     rpcConfig?: Parameters<typeof createSolanaRpc>[1];
     /** Optional configuration forwarded to {@link createSolanaRpcSubscriptions}. */
@@ -346,6 +365,7 @@ export function solanaLocalRpc(config?: Partial<SolanaRpcConfig<string>>) {
  *
  * @param config - Configuration describing the RPC and subscriptions endpoints.
  * @return A plugin that adds `client.rpc` and `client.rpcSubscriptions`.
+ * @throws If `maxRequestsPerSecond` is provided and is not a positive integer.
  *
  * @example
  * ```ts
@@ -369,11 +389,28 @@ export function solanaLocalRpc(config?: Partial<SolanaRpcConfig<string>>) {
  * );
  * ```
  *
+ * @example
+ * Staying under the rate limit of an RPC provider:
+ *
+ * ```ts
+ * const client = createClient().use(
+ *     solanaRpcConnection({ maxRequestsPerSecond: 10, rpcUrl: 'https://api.mainnet-beta.solana.com' }),
+ * );
+ * ```
+ *
  * @see {@link SolanaRpcConnectionConfig}
  * @see {@link solanaRpc}
  */
 export function solanaRpcConnection<TClusterUrl extends ClusterUrl>(config: SolanaRpcConnectionConfig<TClusterUrl>) {
-    const rpc = createSolanaRpc<TClusterUrl>(config.rpcUrl, config.rpcConfig);
+    const rpc =
+        config.maxRequestsPerSecond === undefined
+            ? createSolanaRpc<TClusterUrl>(config.rpcUrl, config.rpcConfig)
+            : createSolanaRpcFromTransport(
+                  getRateLimitedTransport(
+                      createDefaultRpcTransport<TClusterUrl>({ url: config.rpcUrl, ...config.rpcConfig }),
+                      config.maxRequestsPerSecond,
+                  ),
+              );
     const rpcSubscriptionsUrl = config.rpcSubscriptionsUrl ?? (deriveRpcSubscriptionsUrl(config.rpcUrl) as TClusterUrl);
     const rpcSubscriptions = createSolanaRpcSubscriptions<TClusterUrl>(
         rpcSubscriptionsUrl,

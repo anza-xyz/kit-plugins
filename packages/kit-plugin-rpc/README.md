@@ -41,6 +41,7 @@ All options are provided via a `SolanaRpcConfig` object:
 - `rpcSubscriptionsUrl`: URL of the RPC Subscriptions endpoint. Defaults to the `rpcUrl` with the protocol changed from `http` to `ws`. As a convenience, the exact strings `http://127.0.0.1:8899` and `http://localhost:8899` (the canonical local validator RPC endpoints) are rewritten to port `8900`. The match is exact-string only — any other host, scheme, or port (including `https://localhost:8899` or `http://0.0.0.0:8899`) is left untouched. Pass `rpcSubscriptionsUrl` explicitly when your RPC and WebSocket endpoints use different ports.
 - `rpcConfig`: Optional configuration forwarded to `createSolanaRpc`.
 - `rpcSubscriptionsConfig`: Optional configuration forwarded to `createSolanaRpcSubscriptions`.
+- `maxRequestsPerSecond`: Maximum number of HTTP requests to send to the RPC endpoint in any one second period. Requests over the limit are queued. Defaults to no limit. See [Limiting requests per second](#limiting-requests-per-second).
 - `transactionConfig`: Options to configure how transaction messages are created, such as the transaction version, priority fees, or the maximum number of instructions per transaction. See the `rpcTransactionPlanner` options below.
 - `maxConcurrency`: Maximum number of concurrent transaction executions in the sending executor and transaction preparations in the signing executor. The executors have independent limits. Defaults to 10.
 - `skipPreflight`: Whether to always skip preflight simulation. Defaults to `false`.
@@ -173,6 +174,7 @@ All options are provided via a `SolanaRpcConnectionConfig` object:
 - `rpcSubscriptionsUrl`: URL of the RPC Subscriptions endpoint. Defaults to the `rpcUrl` with the protocol changed from `http` to `ws`. As a convenience, the exact strings `http://127.0.0.1:8899` and `http://localhost:8899` (the canonical local validator RPC endpoints) are rewritten to port `8900`. The match is exact-string only — any other host, scheme, or port (including `https://localhost:8899` or `http://0.0.0.0:8899`) is left untouched. Pass `rpcSubscriptionsUrl` explicitly when your RPC and WebSocket endpoints use different ports.
 - `rpcConfig`: Optional configuration forwarded to `createSolanaRpc`.
 - `rpcSubscriptionsConfig`: Optional configuration forwarded to `createSolanaRpcSubscriptions`.
+- `maxRequestsPerSecond`: Maximum number of HTTP requests to send to the RPC endpoint in any one second period. Requests over the limit are queued. Defaults to no limit. See below.
 
 ### Features
 
@@ -187,6 +189,23 @@ All options are provided via a `SolanaRpcConnectionConfig` object:
         console.log('Got a slot notification', slotNotification);
     }
     ```
+
+### Limiting requests per second
+
+Many RPC providers limit the number of requests you can make per second. Set `maxRequestsPerSecond` to keep every request made through `client.rpc` under that limit, including the ones made by other plugins.
+
+```ts
+const client = createClient().use(
+    solanaRpcConnection({ maxRequestsPerSecond: 10, rpcUrl: 'https://api.mainnet-beta.solana.com' }),
+);
+```
+
+- Up to `maxRequestsPerSecond` requests are sent immediately. After that, requests are queued and sent in order, such that no more than `maxRequestsPerSecond` requests are sent in any one second period.
+- Identical requests made at the same time are still coalesced into a single HTTP request, and only count once.
+- Requests that are aborted while queued reject with the abort reason and do not count towards the limit.
+- The limit does not apply to `client.rpcSubscriptions`, and is not shared with other clients using the same endpoint.
+
+This option is also available on `solanaRpc` and its cluster-specific variants.
 
 ## `rpcAirdrop` plugin
 
