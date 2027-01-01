@@ -128,11 +128,12 @@ This repo provides the following individual plugin packages. You can learn more 
 
 ## Community Plugins
 
-| Package                                                                                                             | Description                                                             | Plugins                           | Maintainers                        |
-| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------- | ---------------------------------- |
-| [`airdrop-token`](https://github.com/amilz/kit-helpers/tree/main/plugins/airdrop-token) _(unpublished)_             | Create token mints, ATAs, and mint tokens for testing                   | `airdropToken`, `testTokenPlugin` | [@amilz](https://github.com/amilz) |
-| [`local-validator`](https://github.com/amilz/kit-helpers/tree/main/plugins/local-validator) _(unpublished)_         | Solana test validator lifecycle management (start, stop, restart)       | `localValidatorPlugin`            | [@amilz](https://github.com/amilz) |
-| [`transaction-builder`](https://github.com/amilz/kit-helpers/tree/main/plugins/transaction-builder) _(unpublished)_ | Transaction builder for constructing, signing, and sending transactions | `transactionBuilderPlugin`        | [@amilz](https://github.com/amilz) |
+| Package                                                                                                             | Description                                                                                                             | Plugins                           | Maintainers                                  |
+| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------- |
+| [`airdrop-token`](https://github.com/amilz/kit-helpers/tree/main/plugins/airdrop-token) _(unpublished)_             | Create token mints, ATAs, and mint tokens for testing                                                                   | `airdropToken`, `testTokenPlugin` | [@amilz](https://github.com/amilz)           |
+| [`local-validator`](https://github.com/amilz/kit-helpers/tree/main/plugins/local-validator) _(unpublished)_         | Solana test validator lifecycle management (start, stop, restart)                                                       | `localValidatorPlugin`            | [@amilz](https://github.com/amilz)           |
+| [`transaction-builder`](https://github.com/amilz/kit-helpers/tree/main/plugins/transaction-builder) _(unpublished)_ | Transaction builder for constructing, signing, and sending transactions                                                 | `transactionBuilderPlugin`        | [@amilz](https://github.com/amilz)           |
+| [`kit-plugin-pq-guard`](https://github.com/pq402/pq-guard/tree/main/kit-plugin) _(unpublished)_                     | Pay from a vault with a Falcon-512 (post-quantum) agent key, within limits the owner sets. Devnet prototype, unaudited. | `pqGuardAgent`                    | [@pq402-core](https://github.com/pq402-core) |
 
 _Do you know any? Please open a PR to add them here!_
 
