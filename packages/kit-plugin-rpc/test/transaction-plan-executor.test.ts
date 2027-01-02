@@ -2,12 +2,14 @@ import {
     Address,
     address,
     createClient,
+    createSolanaRpc,
     createTransactionMessage,
     flattenTransactionPlanResult,
     generateKeyPairSigner,
     getBase64EncodedWireTransaction,
     getSignatureFromTransaction,
     getTransactionMessageComputeUnitLimit,
+    getTransactionMessageLoadedAccountsDataSizeLimit,
     isSolanaError,
     Nonce,
     nonDivisibleSequentialTransactionPlan,
@@ -46,6 +48,7 @@ import {
     rpcTransactionPlanner,
     rpcTransactionPlanSendingExecutor,
     rpcTransactionPlanSigningExecutor,
+    solanaRpc,
 } from '../src';
 
 const MOCK_BLOCKHASH = { blockhash: '11111111111111111111111111111111', lastValidBlockHeight: 0n };
@@ -54,8 +57,12 @@ const MOCK_INSTRUCTION = {
 };
 
 vi.mock('@solana/kit', async () => {
-    const actual = await vi.importActual('@solana/kit');
-    return { ...actual, sendAndConfirmTransactionFactory: vi.fn() };
+    const actual = await vi.importActual<typeof import('@solana/kit')>('@solana/kit');
+    return {
+        ...actual,
+        createSolanaRpc: vi.fn(actual.createSolanaRpc),
+        sendAndConfirmTransactionFactory: vi.fn(),
+    };
 });
 
 beforeEach(() => {
@@ -1105,6 +1112,139 @@ describe('rpcTransactionPlanSigningExecutor', () => {
                 // @ts-expect-error Missing RPC on the client.
                 .use(rpcTransactionPlanSigningExecutor()),
         ).toThrow(/An RPC instance is required/);
+    });
+});
+
+describe('loaded accounts data size limit', () => {
+    const MAX_LIMIT = 64 * 1024 * 1024;
+
+    type Config = {
+        getLoadedAccountsDataSizeLimitFromEstimate?: (estimatedBytes: number) => number;
+        skipPreflight?: boolean;
+    };
+
+    async function getClient(simulationResult: object) {
+        const payer = await generateKeyPairSigner();
+        const rpc = {
+            getLatestBlockhash: () => ({ send: vi.fn().mockResolvedValue({ value: MOCK_BLOCKHASH }) }),
+            simulateTransaction: () => ({
+                send: vi.fn().mockResolvedValue({ value: { unitsConsumed: 1_000n, ...simulationResult } }),
+            }),
+        } as unknown as Rpc<SolanaRpcApi>;
+        const rpcSubscriptions = {} as RpcSubscriptions<SolanaRpcSubscriptionsApi>;
+        (sendAndConfirmTransactionFactory as Mock).mockReturnValueOnce(vi.fn().mockResolvedValue(undefined));
+        return createClient()
+            .use(() => ({ payer, rpc, rpcSubscriptions }))
+            .use(rpcTransactionPlanner());
+    }
+
+    async function send(simulationResult: object, config: Config = {}) {
+        const client = (await getClient(simulationResult)).use(rpcTransactionPlanSendingExecutor(config));
+        return (await client.sendTransaction(MOCK_INSTRUCTION)).context.message;
+    }
+
+    async function sign(simulationResult: object, config: Omit<Config, 'skipPreflight'> = {}) {
+        const client = (await getClient(simulationResult)).use(rpcTransactionPlanSigningExecutor(config));
+        return (await client.signTransaction(MOCK_INSTRUCTION)).context.message;
+    }
+
+    describe.each([
+        { execute: send, name: 'sending' },
+        { execute: sign, name: 'signing' },
+    ])('when $name', ({ execute }) => {
+        it('adds a buffer of 32 KiB to small estimates', async () => {
+            // 10% of 5,000 bytes is only 500 bytes, so the 32 KiB floor wins.
+            const message = await execute({ loadedAccountsDataSize: 5_000 });
+            expect(getTransactionMessageLoadedAccountsDataSizeLimit(message)).toBe(5_000 + 32_768);
+        });
+
+        it('adds a buffer of 10% to large estimates, rounded up', async () => {
+            // 10% of 1,000,001 bytes is 100,000.1 bytes, which is above the 32 KiB floor.
+            const message = await execute({ loadedAccountsDataSize: 1_000_001 });
+            expect(getTransactionMessageLoadedAccountsDataSizeLimit(message)).toBe(1_100_002);
+        });
+
+        it('caps the default buffer at the per-transaction maximum', async () => {
+            const message = await execute({ loadedAccountsDataSize: MAX_LIMIT - 1 });
+            expect(getTransactionMessageLoadedAccountsDataSizeLimit(message)).toBe(MAX_LIMIT);
+        });
+
+        it('uses a custom function when provided and rounds up its result', async () => {
+            const getLoadedAccountsDataSizeLimitFromEstimate = vi.fn((estimatedBytes: number) => estimatedBytes * 1.5);
+            const message = await execute(
+                { loadedAccountsDataSize: 5_001 },
+                { getLoadedAccountsDataSizeLimitFromEstimate },
+            );
+            expect(getLoadedAccountsDataSizeLimitFromEstimate).toHaveBeenCalledExactlyOnceWith(5_001);
+            expect(getTransactionMessageLoadedAccountsDataSizeLimit(message)).toBe(7_502);
+            // The compute unit limit keeps its own buffer.
+            expect(getTransactionMessageComputeUnitLimit(message)).toBe(1_300);
+        });
+
+        it('caps the result of a custom function at the per-transaction maximum', async () => {
+            const message = await execute(
+                { loadedAccountsDataSize: 5_000 },
+                { getLoadedAccountsDataSizeLimitFromEstimate: () => MAX_LIMIT + 1 },
+            );
+            expect(getTransactionMessageLoadedAccountsDataSizeLimit(message)).toBe(MAX_LIMIT);
+        });
+    });
+
+    it('applies the buffer when recovering from a failed estimation', async () => {
+        const simulationResult = { err: 'AccountNotFound', loadedAccountsDataSize: 5_000 };
+        const message = await send(simulationResult, { skipPreflight: true });
+        expect(getTransactionMessageLoadedAccountsDataSizeLimit(message)).toBe(5_000 + 32_768);
+
+        const getLoadedAccountsDataSizeLimitFromEstimate = (estimatedBytes: number) => estimatedBytes * 2;
+        const customMessage = await send(simulationResult, {
+            getLoadedAccountsDataSizeLimitFromEstimate,
+            skipPreflight: true,
+        });
+        expect(getTransactionMessageLoadedAccountsDataSizeLimit(customMessage)).toBe(10_000);
+    });
+
+    it('leaves an explicit limit untouched when only the compute unit limit is estimated', async () => {
+        const client = (await getClient({ loadedAccountsDataSize: 5_000 })).use(rpcTransactionPlanSigningExecutor());
+        const result = await client.signTransaction(
+            pipe(
+                createTransactionMessage({ version: 1 }),
+                tx => setTransactionMessageFeePayerSigner(client.payer, tx),
+                tx => setTransactionMessageLoadedAccountsDataSizeLimit(6_000, tx),
+            ),
+        );
+        expect(getTransactionMessageComputeUnitLimit(result.context.message)).toBe(1_300);
+        expect(getTransactionMessageLoadedAccountsDataSizeLimit(result.context.message)).toBe(6_000);
+    });
+
+    it.each([{}, { loadedAccountsDataSize: 5_000 }])(
+        'does not set a limit on version 0 transactions when the simulation returns %o',
+        async simulationResult => {
+            const client = (await getClient(simulationResult)).use(rpcTransactionPlanSigningExecutor());
+            const result = await client.signTransaction(
+                setTransactionMessageFeePayerSigner(client.payer, createTransactionMessage({ version: 0 })),
+            );
+            expect(result.context.message.instructions).toHaveLength(1);
+            expect(getTransactionMessageComputeUnitLimit(result.context.message)).toBe(1_300);
+            expect(getTransactionMessageLoadedAccountsDataSizeLimit(result.context.message)).toBeUndefined();
+        },
+    );
+
+    it('forwards the custom function from `solanaRpc` to both executors', async () => {
+        const { payer, rpc } = await getClient({ loadedAccountsDataSize: 5_000 });
+        (createSolanaRpc as Mock).mockReturnValueOnce(rpc);
+        const client = createClient()
+            .use(() => ({ payer }))
+            .use(
+                solanaRpc({
+                    getLoadedAccountsDataSizeLimitFromEstimate: estimatedBytes => estimatedBytes * 2,
+                    rpcUrl: 'https://my-rpc.com',
+                }),
+            );
+
+        const sent = await client.sendTransaction(MOCK_INSTRUCTION);
+        const signed = await client.signTransaction(MOCK_INSTRUCTION);
+        expect(getTransactionMessageLoadedAccountsDataSizeLimit(sent.context.message)).toBe(10_000);
+        expect(getTransactionMessageLoadedAccountsDataSizeLimit(signed.context.message)).toBe(10_000);
     });
 });
 

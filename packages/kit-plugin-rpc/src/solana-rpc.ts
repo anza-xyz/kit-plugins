@@ -74,6 +74,19 @@ export type SolanaRpcConfig<TClusterUrl extends ClusterUrl = ClusterUrl> = Solan
      */
     getComputeUnitLimitFromEstimate?: (estimatedComputeUnits: number) => number;
     /**
+     * Maps the estimated loaded accounts data size from simulation to the
+     * loaded accounts data size limit to set on version 1 transactions, adding
+     * headroom to account for accounts that grow between simulation and
+     * execution. Both values are in bytes.
+     *
+     * By default, a function is used that adds a buffer on top of the estimate
+     * of 32 KiB or 10%, whichever is greater.
+     *
+     * The returned value is always capped at 64 MiB, the maximum loaded
+     * accounts data size allowed per transaction.
+     */
+    getLoadedAccountsDataSizeLimitFromEstimate?: (estimatedBytes: number) => number;
+    /**
      * The maximum number of transactions handled concurrently by each
      * installed executor. This limits transaction execution in the sending
      * executor and transaction preparation and signing in the signing
@@ -147,11 +160,13 @@ export function solanaRpc<TClusterUrl extends ClusterUrl>(config: SolanaRpcConfi
             rpcTransactionPlanSigningExecutor({
                 estimateResourceLimits: config.transactionConfig?.estimateResourceLimits,
                 getComputeUnitLimitFromEstimate: config.getComputeUnitLimitFromEstimate,
+                getLoadedAccountsDataSizeLimitFromEstimate: config.getLoadedAccountsDataSizeLimitFromEstimate,
                 maxConcurrency: config.maxConcurrency,
             }),
             rpcTransactionPlanSendingExecutor({
                 estimateResourceLimits: config.transactionConfig?.estimateResourceLimits,
                 getComputeUnitLimitFromEstimate: config.getComputeUnitLimitFromEstimate,
+                getLoadedAccountsDataSizeLimitFromEstimate: config.getLoadedAccountsDataSizeLimitFromEstimate,
                 maxConcurrency: config.maxConcurrency,
                 skipPreflight: config.skipPreflight,
             }),
